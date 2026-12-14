@@ -6,26 +6,23 @@ module.exports = {
     ],
     theme: {
         extend: {
+            // "Annotated paper": cool paper, navy ink, cobalt for actions, highlighter yellow for emphasis.
             colors: {
-                ink: {
-                    950: '#0b0d12',
-                    900: '#11141b',
-                    800: '#181c25',
-                    700: '#232835',
-                },
-                accent: {
-                    DEFAULT: '#2dd4bf',
-                    soft: '#5eead4',
-                    deep: '#14b8a6',
-                },
+                paper: '#EEF0F3',
+                sheet: '#F7F8FA',
+                ink: '#161B33',
+                muted: '#555C74',
+                rule: '#D3D8E2',
+                cobalt: { DEFAULT: '#2F45FF', dark: '#1F31D6' },
+                marker: '#FFE14D',
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-                display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
-                mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+                display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
+                serif: ['"Source Serif 4 Variable"', 'Georgia', 'serif'],
             },
             maxWidth: {
-                content: '72rem',
+                page: '76rem',
+                prose: '38rem',
             },
         },
     },

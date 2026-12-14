@@ -1,6 +1,8 @@
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
 import '../styles/globals.css';
 import Head from 'next/head';
-import { MotionConfig } from 'framer-motion';
 
 function MyApp({ Component, pageProps }) {
     return (
@@ -8,9 +10,7 @@ function MyApp({ Component, pageProps }) {
             <Head>
                 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
             </Head>
-            <MotionConfig reducedMotion="user">
-                <Component {...pageProps} />
-            </MotionConfig>
+            <Component {...pageProps} />
         </>
     );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Github, Linkedin } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { navLinks, profile } from '../lib/content';
 
 export default function Navbar() {
@@ -7,7 +7,6 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState('');
 
-    // Header background on scroll
     useEffect(() => {
         const onScroll = () => {
             setScrolled(window.scrollY > 12);
@@ -18,24 +17,17 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    // Highlight the section currently in view
+    // Mark the section currently in view
     useEffect(() => {
-        const ids = navLinks.map((l) => l.href.slice(1));
-        const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-        if (!els.length) return;
+        const els = navLinks.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean);
         const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((e) => {
-                    if (e.isIntersecting) setActive(`#${e.target.id}`);
-                });
-            },
-            { rootMargin: '-45% 0px -50% 0px' }
+            (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+            { rootMargin: '-40% 0px -55% 0px' }
         );
         els.forEach((el) => observer.observe(el));
         return () => observer.disconnect();
     }, []);
 
-    // Close the mobile menu on Escape and lock background scroll while it's open
     useEffect(() => {
         const onKey = (e) => e.key === 'Escape' && setOpen(false);
         window.addEventListener('keydown', onKey);
@@ -46,40 +38,37 @@ export default function Navbar() {
         };
     }, [open]);
 
-    const linkClass = (href) =>
-        `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-            active === href ? 'text-white' : 'text-slate-400 hover:text-white'
-        }`;
-
     return (
         <header
-            className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-                scrolled || open ? 'border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-md' : 'bg-transparent'
+            className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+                scrolled || open ? 'border-b border-rule bg-paper/90 backdrop-blur-md' : 'border-b border-transparent'
             }`}
         >
-            <div className="container-page flex h-16 items-center justify-between">
-                <a href="#top" className="font-display text-lg font-semibold text-white" onClick={() => setOpen(false)}>
-                    Hrituparno<span className="text-accent">.</span>
+            <div className="page flex h-16 items-center justify-between">
+                <a href="#top" onClick={() => setOpen(false)} className="font-display text-[1.05rem] font-bold tracking-[-0.01em] text-ink">
+                    {profile.name}
                 </a>
 
-                <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+                <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
                     {navLinks.map((l) => (
-                        <a key={l.href} href={l.href} className={linkClass(l.href)} aria-current={active === l.href ? 'true' : undefined}>
+                        <a
+                            key={l.href}
+                            href={l.href}
+                            aria-current={active === l.href ? 'true' : undefined}
+                            className={`font-display text-[0.95rem] font-medium underline-offset-[6px] transition-colors ${
+                                active === l.href
+                                    ? 'text-ink underline decoration-marker decoration-[3px]'
+                                    : 'text-muted hover:text-ink'
+                            }`}
+                        >
                             {l.label}
                         </a>
                     ))}
-                    <span className="mx-3 h-5 w-px bg-white/10" aria-hidden="true" />
-                    <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 text-slate-400 hover:text-white">
-                        <Github className="h-5 w-5" />
-                    </a>
-                    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 text-slate-400 hover:text-white">
-                        <Linkedin className="h-5 w-5" />
-                    </a>
                 </nav>
 
                 <button
                     type="button"
-                    className="-mr-2 rounded-lg p-2 text-slate-200 md:hidden"
+                    className="-mr-2 rounded-md p-2 text-ink md:hidden"
                     onClick={() => setOpen((v) => !v)}
                     aria-expanded={open}
                     aria-controls="mobile-menu"
@@ -90,27 +79,16 @@ export default function Navbar() {
             </div>
 
             {open && (
-                <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] border-t border-white/[0.06] bg-ink-950 md:hidden">
-                    <div className="container-page flex flex-col py-4">
+                <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] bg-paper md:hidden">
+                    <ul className="page pt-4">
                         {navLinks.map((l) => (
-                            <a
-                                key={l.href}
-                                href={l.href}
-                                onClick={() => setOpen(false)}
-                                className="border-b border-white/[0.06] py-4 font-display text-2xl text-slate-200 hover:text-accent"
-                            >
-                                {l.label}
-                            </a>
+                            <li key={l.href} className="border-b border-rule">
+                                <a href={l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-3xl font-bold text-ink">
+                                    {l.label}
+                                </a>
+                            </li>
                         ))}
-                        <div className="mt-6 flex gap-3">
-                            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1">
-                                <Github className="h-4 w-4" /> GitHub
-                            </a>
-                            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1">
-                                <Linkedin className="h-4 w-4" /> LinkedIn
-                            </a>
-                        </div>
-                    </div>
+                    </ul>
                 </nav>
             )}
         </header>

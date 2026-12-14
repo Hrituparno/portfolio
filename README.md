@@ -2,15 +2,17 @@
 
 Personal portfolio for an Applied AI engineer: a fast, single-page site that puts projects first.
 
-**Stack:** Next.js 14 (pages router) · Tailwind CSS · Framer Motion · lucide-react
+**Stack:** Next.js 14 (pages router), Tailwind CSS, self-hosted fonts via Fontsource (Bricolage Grotesque, Source Serif 4)
+
+**Design:** an annotated research paper. Cool paper background, navy ink, cobalt for actions and a highlighter yellow for emphasis. Each section keeps its heading in a left margin column. The only ambient motion is the highlighter sweep in the hero, which is static for visitors who turn off animations.
 
 ## Structure
 
 ```
 pages/index.js        Single page: Hero → Projects → About → Skills → Experience → Contact
-components/           One component per section, plus Navbar, Footer, Layout and Reveal (scroll fade-in)
+components/           One component per section, plus Navbar, Layout and Section (margin layout)
 lib/content.js        All copy, links and project data — edit this file to update the site
-styles/globals.css    Design tokens and shared component classes (.card, .btn-primary, .chip …)
+styles/globals.css    Shared classes (.margin-grid, .btn-solid, .link, .hl highlighter); colours live in tailwind.config.js
 public/               profile.jpg, favicon.svg (add resume.pdf here)
 ```
 

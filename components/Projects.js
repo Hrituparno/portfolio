@@ -1,105 +1,82 @@
-import { ArrowUpRight, Check, Github } from 'lucide-react';
-import Reveal, { SectionHeader } from './Reveal';
+import Section from './Section';
 import { profile, projects } from '../lib/content';
 
-function ProjectLinks({ project }) {
-    if (!project.demoUrl && !project.codeUrl) return null;
+function Project({ project, flagship }) {
     return (
-        <div className="flex flex-wrap gap-3">
-            {project.demoUrl && (
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-primary py-2.5">
-                    Live demo <ArrowUpRight className="h-4 w-4" />
-                </a>
-            )}
-            {project.codeUrl && (
-                <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost py-2.5">
-                    <Github className="h-4 w-4" /> Code
-                </a>
-            )}
-        </div>
-    );
-}
+        <article className={flagship ? 'pb-14' : 'border-t border-rule py-14'}>
+            <h3 className={`font-extrabold leading-[1] tracking-[-0.03em] ${flagship ? 'text-[clamp(2.5rem,5.5vw,4.25rem)]' : 'text-[clamp(2rem,4vw,2.75rem)]'}`}>
+                {project.name}
+            </h3>
+            <p className="mt-3 max-w-prose text-xl italic text-muted">{project.oneLiner}</p>
 
-function ProjectCard({ project }) {
-    const { featured } = project;
-    return (
-        <article className={`card card-hover flex h-full flex-col ${featured ? 'lg:p-10' : ''}`}>
-            <div className="flex flex-wrap items-center gap-3">
-                <span className="eyebrow">{project.type}</span>
-                {featured && <span className="chip border-accent/30 text-accent">Flagship</span>}
-            </div>
-            <h3 className={`mt-3 font-semibold ${featured ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{project.name}</h3>
-
-            <div className={`mt-6 grid grid-cols-1 gap-6 ${featured ? 'lg:grid-cols-2 lg:gap-12' : ''}`}>
-                <div className="space-y-5">
-                    <div>
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">The problem</h4>
-                        <p className="mt-1.5 text-slate-300">{project.problem}</p>
-                    </div>
-                    <div>
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">What I built</h4>
-                        <p className="mt-1.5 text-slate-300">{project.built}</p>
-                    </div>
+            <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                <div className="max-w-prose space-y-4">
+                    <p>
+                        <span className="font-display font-bold">The problem. </span>
+                        {project.problem}
+                    </p>
+                    <p>
+                        <span className="font-display font-bold">What I built. </span>
+                        {project.built}
+                    </p>
                 </div>
 
                 <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Outcome</h4>
-                    <ul className="mt-2.5 space-y-2.5">
+                    <h4 className="font-display text-base font-bold">What came of it</h4>
+                    <ul className="mt-3 space-y-3">
                         {project.outcomes.map((o) => (
-                            <li key={o} className="flex gap-3 text-slate-200">
-                                <Check className="mt-1 h-4 w-4 flex-shrink-0 text-accent" aria-hidden="true" />
-                                <span>{o}</span>
+                            <li key={o} className="relative pl-6">
+                                <span className="absolute left-0 top-[0.7em] h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
+                                {o}
                             </li>
                         ))}
                     </ul>
+                    <p className="note mt-6">Built with {project.stack.join(', ')}</p>
                 </div>
             </div>
 
-            <div className="mt-auto pt-8">
-                <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
-                    {project.stack.map((s) => (
-                        <li key={s} className="chip">{s}</li>
-                    ))}
-                </ul>
-                <div className="mt-6">
-                    <ProjectLinks project={project} />
+            {(project.demoUrl || project.codeUrl) && (
+                <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                    {project.demoUrl && (
+                        <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-solid">
+                            Open {project.name}
+                            <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    )}
+                    {project.codeUrl && (
+                        <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className="link">
+                            Read the code
+                            <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+                        </a>
+                    )}
                 </div>
-            </div>
+            )}
         </article>
     );
 }
 
 export default function Projects() {
-    const [featured, ...rest] = projects;
+    const live = projects.filter((p) => p.demoUrl).length;
     return (
-        <section id="projects" className="section border-t border-white/[0.05]">
-            <div className="container-page">
-                <SectionHeader
-                    eyebrow="Selected work"
-                    title="Projects I’ve shipped"
-                    lede="Each one starts with a real problem and ends deployed: the problem, what I built, and what it does."
-                />
-
-                <div className="grid grid-cols-1 gap-6">
-                    <Reveal>
-                        <ProjectCard project={featured} />
-                    </Reveal>
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                        {rest.map((p, i) => (
-                            <Reveal key={p.name} delay={i * 0.08}>
-                                <ProjectCard project={p} />
-                            </Reveal>
-                        ))}
-                    </div>
-                </div>
-
-                <Reveal className="mt-10">
-                    <a href={profile.github} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white">
-                        More on GitHub
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                </Reveal>
-            </div>
-        </section>
+        <Section
+            id="projects"
+            title="Projects"
+            notes={
+                <>
+                    <p>{projects.length} projects, {live} live to try.</p>
+                    <p className="mt-2">
+                        More on{' '}
+                        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-cobalt">
+                            GitHub
+                        </a>
+                        .
+                    </p>
+                </>
+            }
+        >
+            {projects.map((p, i) => (
+                <Project key={p.name} project={p} flagship={i === 0} />
+            ))}
+        </Section>
     );
 }

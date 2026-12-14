@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
-import Reveal, { SectionHeader } from './Reveal';
 import { profile } from '../lib/content';
 
 export default function Contact() {
@@ -9,11 +7,10 @@ export default function Contact() {
 
     const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-    // No backend needed: opens the visitor's mail app with the message filled in,
-    // so every message actually reaches the inbox.
+    // No backend needed: opens the visitor's mail app with the message filled in.
     const onSubmit = (e) => {
         e.preventDefault();
-        const subject = `Portfolio enquiry from ${form.name}`;
+        const subject = `Hello from ${form.name}`;
         const body = `${form.message}\n\n${form.name}\n${form.email}`;
         window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
@@ -29,64 +26,61 @@ export default function Contact() {
     };
 
     return (
-        <section id="contact" className="section border-t border-white/[0.05]">
-            <div className="container-page">
-                <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-                    <div>
-                        <SectionHeader
-                            eyebrow="Contact"
-                            title="Let’s build something useful"
-                            lede="Hiring for an Applied AI or GenAI role, or want to talk about a project? I usually reply within a day."
-                        />
-                        <Reveal className="space-y-3">
-                            <button
-                                type="button"
-                                onClick={copyEmail}
-                                className="group flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-ink-900/70 px-5 py-4 text-left transition-colors hover:border-accent/50"
-                            >
-                                <span className="flex min-w-0 items-center gap-3">
-                                    <Mail className="h-5 w-5 flex-shrink-0 text-accent" aria-hidden="true" />
-                                    <span className="truncate text-slate-200">{profile.email}</span>
-                                </span>
-                                <span className="flex flex-shrink-0 items-center gap-1.5 text-xs text-slate-500 group-hover:text-slate-300" aria-live="polite">
-                                    {copied ? <><Check className="h-4 w-4 text-accent" /> Copied</> : <><Copy className="h-4 w-4" /> Copy</>}
-                                </span>
-                            </button>
-                            <div className="flex gap-3">
-                                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1">
-                                    <Linkedin className="h-4 w-4" /> LinkedIn
-                                </a>
-                                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1">
-                                    <Github className="h-4 w-4" /> GitHub
-                                </a>
-                            </div>
-                        </Reveal>
+        <section id="contact" className="bg-ink text-white">
+            <div className="page margin-grid py-20 sm:py-28">
+                <h2 className="margin-head text-white">Contact</h2>
+
+                <div className="min-w-0">
+                    <p className="max-w-[18ch] font-display text-[clamp(2.2rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+                        Hiring for an applied AI role? I’d like to hear about it.
+                    </p>
+
+                    <div className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-3">
+                        <a
+                            href={`mailto:${profile.email}`}
+                            className="break-all font-display text-[clamp(1.15rem,2.6vw,1.6rem)] font-semibold underline decoration-marker decoration-[3px] underline-offset-[6px] hover:text-marker"
+                        >
+                            {profile.email}
+                        </a>
+                        <button type="button" onClick={copyEmail} className="font-display text-sm text-white/70 underline underline-offset-4 hover:text-white">
+                            {copied ? 'Copied' : 'Copy address'}
+                        </button>
+                        <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
                     </div>
 
-                    <Reveal delay={0.1}>
-                        <form onSubmit={onSubmit} className="card space-y-5">
-                            <div className="grid gap-5 sm:grid-cols-2">
-                                <div>
-                                    <label htmlFor="name" className="mb-2 block text-sm font-medium text-slate-300">Name</label>
-                                    <input id="name" name="name" type="text" autoComplete="name" required value={form.name} onChange={onChange} className="field" placeholder="Your name" />
-                                </div>
-                                <div>
-                                    <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-300">Email</label>
-                                    <input id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={onChange} className="field" placeholder="you@company.com" />
-                                </div>
-                            </div>
-                            <div>
-                                <label htmlFor="message" className="mb-2 block text-sm font-medium text-slate-300">Message</label>
-                                <textarea id="message" name="message" rows={5} required value={form.message} onChange={onChange} className="field resize-y" placeholder="What are you working on?" />
-                            </div>
-                            <button type="submit" className="btn-primary w-full">
-                                Send message <Send className="h-4 w-4" />
-                            </button>
-                            <p className="text-center text-xs text-slate-500">Opens your email app with the message ready to send.</p>
-                        </form>
-                    </Reveal>
+                    <form onSubmit={onSubmit} className="mt-14 max-w-[40rem] space-y-5">
+                        <p className="font-display text-white/70">Or write it here. It opens your email app with the message ready to send.</p>
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <label className="block">
+                                <span className="mb-2 block font-display text-sm font-medium">Your name</span>
+                                <input name="name" type="text" autoComplete="name" required value={form.name} onChange={onChange} className="field" />
+                            </label>
+                            <label className="block">
+                                <span className="mb-2 block font-display text-sm font-medium">Your email</span>
+                                <input name="email" type="email" autoComplete="email" required value={form.email} onChange={onChange} className="field" />
+                            </label>
+                        </div>
+                        <label className="block">
+                            <span className="mb-2 block font-display text-sm font-medium">Message</span>
+                            <textarea name="message" rows={5} required value={form.message} onChange={onChange} className="field resize-y" placeholder="The role, the team, or the problem you’re working on" />
+                        </label>
+                        <button type="submit" className="inline-flex items-center rounded-full bg-marker px-6 py-3 font-display font-bold text-ink transition-colors hover:bg-white">
+                            Write the email
+                        </button>
+                    </form>
                 </div>
             </div>
+
+            <footer className="border-t border-white/15">
+                <div className="page flex flex-col gap-3 py-8 font-display text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+                    <p>© {new Date().getFullYear()} {profile.name}</p>
+                    <div className="flex gap-6">
+                        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
+                        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
+                        <a href="#top" className="hover:text-white">Back to top</a>
+                    </div>
+                </div>
+            </footer>
         </section>
     );
 }
