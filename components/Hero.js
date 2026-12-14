@@ -1,70 +1,53 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail } from 'lucide-react';
-import { profile, projects } from '../lib/content';
+import { profile } from '../lib/content';
+
+// Highlighted phrases sweep in one after another on load.
+const Hl = ({ delay, children }) => (
+    <span className="hl" style={{ animationDelay: `${delay}s` }}>
+        {children}
+    </span>
+);
 
 export default function Hero() {
-    const fade = (delay) => ({
-        initial: { opacity: 0, y: 14 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.55, delay },
-    });
-
-    const liveCount = projects.filter((p) => p.demoUrl).length;
-
     return (
-        <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-            <div className="backdrop-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="backdrop-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-
-            <div className="container-page relative">
-                <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300">
-                    <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                    </span>
-                    Open to Applied AI / GenAI engineering roles
-                </motion.p>
-
-                <motion.h1 {...fade(0.08)} className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.08] sm:text-6xl lg:text-7xl">
-                    I turn AI research into <span className="text-accent">products people can use.</span>
-                </motion.h1>
-
-                <motion.p {...fade(0.16)} className="mt-6 max-w-2xl text-lg text-slate-400 sm:text-xl">
-                    I’m {profile.name.split(' ')[0]}, an applied AI engineer. I build LLM pipelines, agentic workflows
-                    and NLP systems, and ship them end to end. Currently {profile.currently}.
-                </motion.p>
-
-                <motion.div {...fade(0.24)} className="mt-10 flex flex-col gap-3 sm:flex-row">
-                    <a href="#projects" className="btn-primary group">
-                        See my work
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </a>
-                    <a href="#contact" className="btn-ghost">
-                        <Mail className="h-4 w-4" />
-                        Get in touch
-                    </a>
-                    {profile.resumeUrl && (
-                        <a href={profile.resumeUrl} className="btn-ghost" download>
-                            <Download className="h-4 w-4" />
-                            Résumé
-                        </a>
-                    )}
-                </motion.div>
-
-                <motion.dl {...fade(0.32)} className="mt-16 grid max-w-3xl grid-cols-1 gap-6 border-t border-white/[0.07] pt-8 sm:grid-cols-3">
+        <section id="top" className="pb-20 pt-28 sm:pb-28 sm:pt-36">
+            <div className="page margin-grid gap-y-10">
+                {/* Margin notes: real status, read at a glance */}
+                <dl className="order-3 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-rule pt-6 lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-3 lg:block lg:space-y-6 lg:border-t-0 lg:border-l-2 lg:border-l-cobalt lg:pl-5 lg:pt-0">
                     <div>
-                        <dt className="text-sm text-slate-500">Shipped</dt>
-                        <dd className="mt-1 font-display text-lg text-white">{liveCount} live AI apps</dd>
+                        <dt className="note">Now</dt>
+                        <dd className="mt-1 font-display text-[0.95rem] font-medium leading-snug">{profile.currently}</dd>
                     </div>
                     <div>
-                        <dt className="text-sm text-slate-500">Background</dt>
-                        <dd className="mt-1 font-display text-lg text-white">M.Tech, Computer Science</dd>
+                        <dt className="note">Looking for</dt>
+                        <dd className="mt-1 font-display text-[0.95rem] font-medium leading-snug">{profile.lookingFor}</dd>
                     </div>
-                    <div>
-                        <dt className="text-sm text-slate-500">Day job</dt>
-                        <dd className="mt-1 font-display text-lg text-white">Mentoring future engineers</dd>
+                    <div className="col-span-2">
+                        <dt className="note">Elsewhere</dt>
+                        <dd className="mt-1 flex gap-4 font-display text-[0.95rem] font-medium">
+                            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-cobalt">GitHub</a>
+                            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-cobalt">LinkedIn</a>
+                            {profile.resumeUrl && (
+                                <a href={profile.resumeUrl} className="underline decoration-rule underline-offset-4 hover:decoration-cobalt">Résumé</a>
+                            )}
+                        </dd>
                     </div>
-                </motion.dl>
+                </dl>
+
+                <h1 className="max-w-[13ch] text-[clamp(2.9rem,8vw,6.4rem)] font-extrabold leading-[0.94] tracking-[-0.035em] lg:col-start-2">
+                    I read the paper, then I ship the product.
+                </h1>
+
+                <div className="lg:col-start-2">
+                    <p className="max-w-prose text-[1.3rem] leading-[1.6] sm:text-[1.45rem]">
+                        I’m {profile.name}, an applied AI engineer. I take ideas from AI research, like{' '}
+                        <Hl delay={0.5}>retrieval and summarisation</Hl>, <Hl delay={0.9}>multi-step agents</Hl> and{' '}
+                        <Hl delay={1.3}>transformer translation models</Hl>, and build them into products that are deployed and live.
+                    </p>
+                    <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                        <a href="#projects" className="btn-solid">See the projects</a>
+                        <a href="#contact" className="link">Email me</a>
+                    </div>
+                </div>
             </div>
         </section>
     );

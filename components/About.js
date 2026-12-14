@@ -1,53 +1,34 @@
 import { useState } from 'react';
-import Reveal, { SectionHeader } from './Reveal';
+import Section from './Section';
 import { about, profile } from '../lib/content';
 
 export default function About() {
     const [photoOk, setPhotoOk] = useState(true);
-    const initials = profile.name.split(' ').map((n) => n[0]).join('');
 
     return (
-        <section id="about" className="section border-t border-white/[0.05]">
-            <div className="container-page">
-                <SectionHeader eyebrow="About" title="Engineer first, teacher on the side" />
-
-                <div className="grid grid-cols-1 gap-12 lg:grid-cols-[18rem_1fr] lg:gap-16">
-                    <Reveal>
-                        <div className="mx-auto aspect-[4/5] w-56 overflow-hidden rounded-2xl border border-white/10 bg-ink-800 sm:w-64 lg:mx-0 lg:w-full">
-                            {photoOk ? (
-                                <img
-                                    src={profile.photo}
-                                    alt={`Portrait of ${profile.name}`}
-                                    className="h-full w-full object-cover"
-                                    loading="lazy"
-                                    onError={() => setPhotoOk(false)}
-                                />
-                            ) : (
-                                <div className="flex h-full w-full items-center justify-center font-display text-5xl text-slate-500">{initials}</div>
-                            )}
+        <Section id="about" title="About">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12">
+                <figure className="w-48 md:w-full">
+                    {photoOk ? (
+                        <img
+                            src={profile.photo}
+                            alt={`Portrait of ${profile.name}`}
+                            className="aspect-[4/5] w-full rounded-sm object-cover mix-blend-multiply"
+                            loading="lazy"
+                            onError={() => setPhotoOk(false)}
+                        />
+                    ) : (
+                        <div className="flex aspect-[4/5] w-full items-center justify-center rounded-sm bg-sheet font-display text-4xl font-bold text-muted">
+                            HC
                         </div>
-                    </Reveal>
-
-                    <div>
-                        <Reveal className="space-y-5 text-lg leading-relaxed text-slate-300">
-                            {about.paragraphs.map((p) => (
-                                <p key={p}>{p}</p>
-                            ))}
-                        </Reveal>
-
-                        <Reveal delay={0.1} className="mt-10">
-                            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">What I focus on</h3>
-                            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                                {about.focus.map((f) => (
-                                    <li key={f} className="rounded-xl border border-white/[0.07] bg-ink-900/70 px-4 py-3 text-sm text-slate-200">
-                                        {f}
-                                    </li>
-                                ))}
-                            </ul>
-                        </Reveal>
-                    </div>
+                    )}
+                </figure>
+                <div className="max-w-prose space-y-5 text-[1.15rem] leading-[1.75]">
+                    {about.paragraphs.map((p) => (
+                        <p key={p}>{p}</p>
+                    ))}
                 </div>
             </div>
-        </section>
+        </Section>
     );
 }

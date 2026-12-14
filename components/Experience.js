@@ -1,67 +1,49 @@
-import { Briefcase, GraduationCap } from 'lucide-react';
-import Reveal, { SectionHeader } from './Reveal';
+import Section from './Section';
 import { education, experience } from '../lib/content';
 
-function Timeline({ icon: Icon, label, items, render }) {
+function Entry({ period, title, org, children }) {
     return (
-        <div>
-            <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-500">
-                <Icon className="h-4 w-4 text-accent" aria-hidden="true" /> {label}
-            </h3>
-            <ol className="mt-6 space-y-8 border-l border-white/10 pl-6">
-                {items.map((item) => (
-                    <li key={item.role || item.degree} className="relative">
-                        <span className="absolute -left-[1.86rem] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink-950" aria-hidden="true" />
-                        {render(item)}
-                    </li>
-                ))}
-            </ol>
-        </div>
+        <li className="grid grid-cols-1 gap-1 border-b border-rule py-6 first:pt-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6">
+            <p className="note pt-1">{period}</p>
+            <div>
+                <h4 className="text-xl font-bold leading-snug">{title}</h4>
+                <p className="text-muted">{org}</p>
+                {children}
+            </div>
+        </li>
     );
 }
 
 export default function Experience() {
     return (
-        <section id="experience" className="section border-t border-white/[0.05]">
-            <div className="container-page">
-                <SectionHeader eyebrow="Background" title="Experience & education" />
-
-                <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
-                    <Reveal>
-                        <Timeline
-                            icon={Briefcase}
-                            label="Experience"
-                            items={experience}
-                            render={(e) => (
-                                <>
-                                    <p className="font-mono text-xs text-slate-500">{e.period}</p>
-                                    <h4 className="mt-1 font-display text-xl text-white">{e.role}</h4>
-                                    <p className="text-accent">{e.org}</p>
-                                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-300 marker:text-slate-600">
-                                        {e.points.map((p) => (
-                                            <li key={p}>{p}</li>
-                                        ))}
-                                    </ul>
-                                </>
-                            )}
-                        />
-                    </Reveal>
-                    <Reveal delay={0.1}>
-                        <Timeline
-                            icon={GraduationCap}
-                            label="Education"
-                            items={education}
-                            render={(e) => (
-                                <>
-                                    <p className="font-mono text-xs text-slate-500">{e.period}</p>
-                                    <h4 className="mt-1 font-display text-xl text-white">{e.degree}</h4>
-                                    <p className="text-slate-400">{e.org}</p>
-                                </>
-                            )}
-                        />
-                    </Reveal>
+        <Section id="experience" title="Experience">
+            <div className="max-w-[46rem] space-y-14">
+                <div>
+                    <h3 className="mb-6 text-lg font-bold">Work</h3>
+                    <ol>
+                        {experience.map((e) => (
+                            <Entry key={e.role} period={e.period} title={e.role} org={e.org}>
+                                <ul className="mt-3 space-y-2">
+                                    {e.points.map((p) => (
+                                        <li key={p} className="relative pl-6">
+                                            <span className="absolute left-0 top-[0.7em] h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
+                                            {p}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Entry>
+                        ))}
+                    </ol>
+                </div>
+                <div>
+                    <h3 className="mb-6 text-lg font-bold">Education</h3>
+                    <ol>
+                        {education.map((e) => (
+                            <Entry key={e.degree} period={e.period} title={e.degree} org={e.org} />
+                        ))}
+                    </ol>
                 </div>
             </div>
-        </section>
+        </Section>
     );
 }
