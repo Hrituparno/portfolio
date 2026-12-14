@@ -1,14 +1,20 @@
 import Layout from '../components/Layout';
 import Hero from '../components/Hero';
-import ProfileHero from '../components/ProfileHero';
-import RetroGameNew from '../components/RetroGameNew';
+import Projects from '../components/Projects';
+import About from '../components/About';
+import Skills from '../components/Skills';
+import Experience from '../components/Experience';
+import Contact from '../components/Contact';
 
 export default function Home() {
     return (
         <Layout>
             <Hero />
-            <ProfileHero />
-            <RetroGameNew />
+            <Projects />
+            <About />
+            <Skills />
+            <Experience />
+            <Contact />
         </Layout>
     );
 }
