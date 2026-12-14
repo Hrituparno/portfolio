@@ -4,10 +4,16 @@ const nextConfig = {
     images: {
         unoptimized: true,
     },
-    // Uncomment these lines for GitHub Pages deployment
-    // output: 'export',
-    // basePath: '/portfolio',
-    // assetPrefix: '/portfolio/',
-}
+    // The site is now a single page. Old sub-page URLs jump to their section.
+    async redirects() {
+        return [
+            { source: '/about', destination: '/#about', permanent: true },
+            { source: '/skills', destination: '/#skills', permanent: true },
+            { source: '/projects', destination: '/#projects', permanent: true },
+            { source: '/experience', destination: '/#experience', permanent: true },
+            { source: '/contact', destination: '/#contact', permanent: true },
+        ];
+    },
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

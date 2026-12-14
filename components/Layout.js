@@ -1,26 +1,37 @@
+import Head from 'next/head';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import Head from 'next/head';
+import { profile } from '../lib/content';
+
+const title = `${profile.name} | ${profile.role}`;
+const description =
+    'Applied AI engineer building LLM pipelines, agentic workflows and NLP systems, from prototype to deployed product.';
 
 export default function Layout({ children }) {
     return (
         <>
             <Head>
+                <title>{title}</title>
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <title>Hrituparno Chakraborty | AI Research Engineer</title>
-                <meta name="description" content="AI Research Engineer specializing in Autonomous Multi-Agent Systems and LLM Micro-Architectures" />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <style>{`
-                    body {
-                        background: #0a0a14 !important;
-                        color: #e0e0ff !important;
-                    }
-                `}</style>
+                <meta name="description" content={description} />
+                <meta name="theme-color" content="#0b0d12" />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:type" content="website" />
+                <meta property="og:image" content={profile.photo} />
+                <meta name="twitter:card" content="summary" />
             </Head>
-            <div className="min-h-screen flex flex-col font-sans selection:bg-cyan-400/30" style={{ background: '#0a0a14', color: '#e0e0ff' }}>
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-ink-950"
+            >
+                Skip to content
+            </a>
+            <div className="relative flex min-h-screen flex-col">
                 <Navbar />
-                <main className="flex-grow flex flex-col relative">{children}</main>
+                <main id="main" className="flex-grow">
+                    {children}
+                </main>
                 <Footer />
             </div>
         </>

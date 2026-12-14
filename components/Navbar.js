@@ -1,137 +1,117 @@
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { Github, Linkedin, Menu, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { Menu, X, Github, Linkedin } from 'lucide-react';
+import { navLinks, profile } from '../lib/content';
 
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
+    const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [gameCompleted, setGameCompleted] = useState(false);
+    const [active, setActive] = useState('');
 
+    // Header background on scroll
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
+        const onScroll = () => {
+            setScrolled(window.scrollY > 12);
+            if (window.scrollY < 300) setActive('');
         };
-        window.addEventListener('scroll', handleScroll);
-        
-        // Check if game is completed
-        const checkGameCompletion = () => {
-            const savedProgress = localStorage.getItem('narutoQuestProgress');
-            if (savedProgress) {
-                const progress = JSON.parse(savedProgress);
-                setGameCompleted(progress.gameCompleted || false);
-            }
-        };
-        
-        checkGameCompletion();
-        // Check every 2 seconds for updates
-        const interval = setInterval(checkGameCompletion, 2000);
-        
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-            clearInterval(interval);
-        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const baseLinks = [
-        { name: '🏠 Home', href: '/' },
-        { name: '🍜 Game', href: '/#retro-game' },
-    ];
-    
-    const unlockedLinks = [
-        { name: '📖 About', href: '/about' },
-        { name: '⚡ Skills', href: '/skills' },
-        { name: '🚀 Projects', href: '/projects' },
-        { name: '🎓 Experience', href: '/experience' },
-        { name: '📧 Contact', href: '/contact' },
-    ];
-    
-    const navLinks = gameCompleted ? [...baseLinks, ...unlockedLinks] : baseLinks;
+    // Highlight the section currently in view
+    useEffect(() => {
+        const ids = navLinks.map((l) => l.href.slice(1));
+        const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+        if (!els.length) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) setActive(`#${e.target.id}`);
+                });
+            },
+            { rootMargin: '-45% 0px -50% 0px' }
+        );
+        els.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
+
+    // Close the mobile menu on Escape and lock background scroll while it's open
+    useEffect(() => {
+        const onKey = (e) => e.key === 'Escape' && setOpen(false);
+        window.addEventListener('keydown', onKey);
+        document.body.style.overflow = open ? 'hidden' : '';
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            document.body.style.overflow = '';
+        };
+    }, [open]);
+
+    const linkClass = (href) =>
+        `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            active === href ? 'text-white' : 'text-slate-400 hover:text-white'
+        }`;
 
     return (
         <header
-            className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-                scrolled ? 'bg-gray-900/90 backdrop-blur-md border-b-2 border-cyan-400/30' : 'bg-transparent'
+            className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+                scrolled || open ? 'border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-md' : 'bg-transparent'
             }`}
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-20">
-                    <motion.div 
-                        className="flex-shrink-0 flex items-center gap-2"
-                        whileHover={{ scale: 1.1 }}
-                    >
-                        <Link href="/" className="text-2xl font-bold tracking-tight text-cyan-400 hover:text-cyan-300 transition-colors retro-text flex items-center gap-2" style={{ textShadow: '0 0 10px rgba(0, 255, 204, 0.5)' }}>
-                            <span className="text-3xl">🍜</span>
-                            HC.
-                        </Link>
-                    </motion.div>
+            <div className="container-page flex h-16 items-center justify-between">
+                <a href="#top" className="font-display text-lg font-semibold text-white" onClick={() => setOpen(false)}>
+                    Hrituparno<span className="text-accent">.</span>
+                </a>
 
-                    <div className="hidden md:flex items-center space-x-8">
-                        <nav className="flex space-x-8">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    className="text-sm font-bold text-cyan-300/70 hover:text-cyan-400 transition-colors retro-text"
-                                    style={{ textShadow: '0 0 5px rgba(0, 255, 204, 0.3)' }}
-                                >
-                                    {link.name}
-                                </Link>
-                            ))}
-                        </nav>
-                        <div className="flex items-center space-x-4 pl-8 border-l-2 border-cyan-400/30">
-                            <motion.a
-                                href="https://github.com/Hrituparno"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-cyan-400/70 hover:text-cyan-400 transition-colors"
-                                whileHover={{ scale: 1.2, rotate: 5 }}
-                            >
-                                <Github size={20} />
-                            </motion.a>
-                            <motion.a
-                                href="https://www.linkedin.com/in/hrituparno-chakkraborty-6a0353230/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-purple-400/70 hover:text-purple-400 transition-colors"
-                                whileHover={{ scale: 1.2, rotate: -5 }}
-                            >
-                                <Linkedin size={20} />
-                            </motion.a>
-                        </div>
-                    </div>
+                <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+                    {navLinks.map((l) => (
+                        <a key={l.href} href={l.href} className={linkClass(l.href)} aria-current={active === l.href ? 'true' : undefined}>
+                            {l.label}
+                        </a>
+                    ))}
+                    <span className="mx-3 h-5 w-px bg-white/10" aria-hidden="true" />
+                    <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 text-slate-400 hover:text-white">
+                        <Github className="h-5 w-5" />
+                    </a>
+                    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 text-slate-400 hover:text-white">
+                        <Linkedin className="h-5 w-5" />
+                    </a>
+                </nav>
 
-                    <div className="md:hidden flex items-center">
-                        <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="text-cyan-400 hover:text-cyan-300 p-2"
-                        >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
-                        </button>
-                    </div>
-                </div>
+                <button
+                    type="button"
+                    className="-mr-2 rounded-lg p-2 text-slate-200 md:hidden"
+                    onClick={() => setOpen((v) => !v)}
+                    aria-expanded={open}
+                    aria-controls="mobile-menu"
+                    aria-label={open ? 'Close menu' : 'Open menu'}
+                >
+                    {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                </button>
             </div>
 
-            {/* Mobile menu */}
-            {isOpen && (
-                <motion.div 
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="md:hidden bg-gray-900/95 backdrop-blur-md border-t-2 border-cyan-400/30"
-                >
-                    <div className="px-4 pt-2 pb-3 space-y-1">
-                        {navLinks.map((link) => (
+            {open && (
+                <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] border-t border-white/[0.06] bg-ink-950 md:hidden">
+                    <div className="container-page flex flex-col py-4">
+                        {navLinks.map((l) => (
                             <a
-                                key={link.name}
-                                href={link.href}
-                                className="block px-3 py-3 text-base font-bold text-cyan-300/70 hover:text-cyan-400 hover:bg-cyan-400/10 retro-text border-l-2 border-transparent hover:border-cyan-400"
-                                onClick={() => setIsOpen(false)}
+                                key={l.href}
+                                href={l.href}
+                                onClick={() => setOpen(false)}
+                                className="border-b border-white/[0.06] py-4 font-display text-2xl text-slate-200 hover:text-accent"
                             >
-                                {link.name}
+                                {l.label}
                             </a>
                         ))}
+                        <div className="mt-6 flex gap-3">
+                            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1">
+                                <Github className="h-4 w-4" /> GitHub
+                            </a>
+                            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost flex-1">
+                                <Linkedin className="h-4 w-4" /> LinkedIn
+                            </a>
+                        </div>
                     </div>
-                </motion.div>
+                </nav>
             )}
         </header>
     );
