@@ -1,20 +1,21 @@
 import Layout from '../components/Layout';
 import Hero from '../components/Hero';
+import Impact from '../components/Impact';
+import StackBento from '../components/StackBento';
+import Services from '../components/Services';
 import Projects from '../components/Projects';
-import About from '../components/About';
-import Skills from '../components/Skills';
-import Experience from '../components/Experience';
-import Contact from '../components/Contact';
+import WorkEthic from '../components/WorkEthic';
 
+// Flow: Navbar → Hero + proof bar → Impact counters → Stack bento → Services → Projects → Work ethic → Footer
 export default function Home() {
     return (
         <Layout>
             <Hero />
+            <Impact />
+            <StackBento />
+            <Services />
             <Projects />
-            <About />
-            <Skills />
-            <Experience />
-            <Contact />
+            <WorkEthic />
         </Layout>
     );
 }

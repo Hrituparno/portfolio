@@ -1,30 +1,22 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: [
-        "./pages/**/*.{js,ts,jsx,tsx}",
-        "./components/**/*.{js,ts,jsx,tsx}",
-    ],
+    content: ['./pages/**/*.{js,jsx}', './components/**/*.{js,jsx}'],
     theme: {
         extend: {
-            // "Annotated paper": cool paper, navy ink, cobalt for actions, highlighter yellow for emphasis.
             colors: {
-                paper: '#EEF0F3',
-                sheet: '#F7F8FA',
-                ink: '#161B33',
-                muted: '#555C74',
-                rule: '#D3D8E2',
-                cobalt: { DEFAULT: '#2F45FF', dark: '#1F31D6' },
-                marker: '#FFE14D',
+                canvas: '#0B0F19',    // page background (not 'base': that clashes with text-base)
+                surface: '#131A2B',   // cards
+                raised: '#1A2338',    // elements inside cards
+                line: 'rgba(255, 255, 255, 0.08)',
+                muted: '#94A3B8',
+                brand: { DEFAULT: '#3B82F6', indigo: '#6366F1', soft: '#93C5FD' },
             },
             fontFamily: {
-                display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
-                serif: ['"Source Serif 4 Variable"', 'Georgia', 'serif'],
+                sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
+                mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
             },
-            maxWidth: {
-                page: '76rem',
-                prose: '38rem',
-            },
+            maxWidth: { page: '76rem' },
         },
     },
     plugins: [],
-}
+};
