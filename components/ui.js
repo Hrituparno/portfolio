@@ -37,7 +37,7 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 
 // Number that counts up from 0 the first time it scrolls into view.
 // The real value is rendered on the server, so it is correct without JavaScript.
-export function Counter({ value, decimals = 0, suffix = '', duration = 1600, className = '' }) {
+export function Counter({ value, decimals = 0, prefix = '', suffix = '', duration = 1600, className = '' }) {
     const ref = useRef(null);
     const [display, setDisplay] = useState(value);
 
@@ -58,8 +58,9 @@ export function Counter({ value, decimals = 0, suffix = '', duration = 1600, cla
     });
 
     return (
-        <span ref={ref} className={`tabular-nums ${className}`} aria-label={`${value}${suffix}`}>
+        <span ref={ref} className={`tabular-nums ${className}`} aria-label={`${prefix}${value}${suffix}`}>
             <span aria-hidden="true">
+                {prefix}
                 {display.toFixed(decimals)}
                 {suffix}
             </span>

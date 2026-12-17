@@ -2,7 +2,7 @@ import { ArrowUpRight, Github } from 'lucide-react';
 import { profile, projects } from '../lib/content';
 import { Reveal, SectionHeading, isSet } from './ui';
 
-function ProjectCard({ p, delay }) {
+function ProjectCard({ p, delay, wide }) {
     const demo = isSet(p.demoUrl) ? p.demoUrl : null;
     const code = isSet(p.codeUrl) ? p.codeUrl : null;
     const placeholder = /^\[/.test(p.name);
@@ -12,7 +12,7 @@ function ProjectCard({ p, delay }) {
             as="article"
             id={`project-${p.id}`}
             delay={delay}
-            className={`card card-lift card-glow flex flex-col p-6 sm:p-8 ${placeholder ? 'border-dashed' : ''}`}
+            className={`card card-lift card-glow flex flex-col p-6 sm:p-8 ${placeholder ? 'border-dashed' : ''} ${wide ? 'md:col-span-2' : ''}`}
         >
             <div className="flex items-center justify-between gap-4">
                 <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-bold text-brand-soft">{p.category}</span>
@@ -69,7 +69,12 @@ export default function Projects() {
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                     {projects.items.map((p, i) => (
-                        <ProjectCard key={p.id} p={p} delay={(i % 2) * 100} />
+                        <ProjectCard
+                            key={p.id}
+                            p={p}
+                            delay={(i % 2) * 100}
+                            wide={projects.items.length % 2 === 1 && i === projects.items.length - 1}
+                        />
                     ))}
                 </div>
             </div>

@@ -81,7 +81,7 @@ export default function Hero() {
                                 <div key={s.label} className="flex flex-col-reverse px-3 text-center first:pl-0 sm:px-5">
                                     <dt className="mt-1 text-[0.7rem] leading-snug text-muted sm:text-xs">{s.label}</dt>
                                     <dd className="font-mono text-2xl font-bold text-white sm:text-[2rem]">
-                                        <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} />
+                                        <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} />
                                     </dd>
                                 </div>
                             ))}
