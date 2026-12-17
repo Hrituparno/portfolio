@@ -1,38 +1,40 @@
 # Hrituparno Chakraborty — Portfolio
 
-Personal portfolio for an Applied AI engineer: a fast, single-page site that puts projects first.
+Dark, single-page developer portfolio for a backend and applied AI engineer.
 
-**Stack:** Next.js 14 (pages router), Tailwind CSS, self-hosted fonts via Fontsource (Bricolage Grotesque, Source Serif 4)
+**Stack:** Next.js 14 (pages router), Tailwind CSS, lucide-react icons, self-hosted fonts via Fontsource (Plus Jakarta Sans, JetBrains Mono). No animation library: scroll fade-ins and count-up numbers use IntersectionObserver and respect "reduce motion".
 
-**Design:** an annotated research paper. Cool paper background, navy ink, cobalt for actions and a highlighter yellow for emphasis. Each section keeps its heading in a left margin column. The only ambient motion is the highlighter sweep in the hero, which is static for visitors who turn off animations.
+## Page flow
 
-## Structure
+`pages/index.js`: Navbar → Hero + trust/metric strip → Impact counters → Engineering-stack bento → Services grid → Featured projects → Work ethic (with experience code card) → Footer (contact)
+
+## Editing content
+
+Everything you'd change is in **`lib/content.js`**: copy, links, stats and projects.
+
+- Search for `[YOUR_` to find every placeholder (résumé URL, internship, 4th project).
+- A link left as a placeholder or empty is hidden automatically. A project without a demo shows "Demo coming soon".
+- Résumé: put `resume.pdf` in `/public` and set `profile.resumeUrl = '/resume.pdf'`.
+- Numbers (`hero.stats`, `impact.items`) count up on scroll. Set `decimals` for values like 99.9.
+
+## Components
 
 ```
-pages/index.js        Single page: Hero → Projects → About → Skills → Experience → Contact
-components/           One component per section, plus Navbar, Layout and Section (margin layout)
-lib/content.js        All copy, links and project data — edit this file to update the site
-styles/globals.css    Shared classes (.margin-grid, .btn-solid, .link, .hl highlighter); colours live in tailwind.config.js
-public/               profile.jpg, favicon.svg (add resume.pdf here)
+components/ui.js          Reveal (fade-up), Counter, SectionHeading, Monogram, isSet()
+components/Navbar.js      Sticky glass navbar, active-section pill, mobile menu
+components/Hero.js        Headline, CTAs, avatar/rating/stat strip
+components/Impact.js      3-column animated counters
+components/StackBento.js  3 feature cards + wide architecture card
+components/Services.js    5-card asymmetric bento
+components/Projects.js    2-column project cards
+components/WorkEthic.js   Experience code card + 3 pillars
+components/Footer.js      Brand, links, email/social (anchor: #contact)
 ```
-
-Old URLs (`/about`, `/projects`, …) redirect to their section on the home page (see `next.config.js`).
-
-## Updating content
-
-Everything text-related lives in `lib/content.js`:
-
-- **Projects:** each entry has `problem`, `built`, `outcomes`, `stack`, `demoUrl` and `codeUrl`. Leave a URL empty to hide that button.
-- **Résumé button:** add `public/resume.pdf` and set `profile.resumeUrl = '/resume.pdf'`.
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build
+npm run build
 ```
-
-## Contact form
-
-The form has no backend. It opens the visitor's email app with the message pre-filled, so every message reaches the inbox.

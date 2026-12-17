@@ -1,31 +1,32 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navLinks, profile } from '../lib/content';
+import { Monogram } from './ui';
 
 export default function Navbar() {
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [active, setActive] = useState('');
+    const [active, setActive] = useState('#top');
 
     useEffect(() => {
         const onScroll = () => {
-            setScrolled(window.scrollY > 12);
-            if (window.scrollY < 300) setActive('');
+            setScrolled(window.scrollY > 10);
+            if (window.scrollY < 200) setActive('#top');
         };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    // Mark the section currently in view
+    // Highlight the link for the section in view
     useEffect(() => {
         const els = navLinks.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean);
-        const observer = new IntersectionObserver(
+        const io = new IntersectionObserver(
             (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
-            { rootMargin: '-40% 0px -55% 0px' }
+            { rootMargin: '-45% 0px -50% 0px' }
         );
-        els.forEach((el) => observer.observe(el));
-        return () => observer.disconnect();
+        els.forEach((el) => io.observe(el));
+        return () => io.disconnect();
     }, []);
 
     useEffect(() => {
@@ -39,26 +40,27 @@ export default function Navbar() {
     }, [open]);
 
     return (
-        <header
-            className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-                scrolled || open ? 'border-b border-rule bg-paper/90 backdrop-blur-md' : 'border-b border-transparent'
-            }`}
-        >
-            <div className="page flex h-16 items-center justify-between">
-                <a href="#top" onClick={() => setOpen(false)} className="font-display text-[1.05rem] font-bold tracking-[-0.01em] text-ink">
-                    {profile.name}
+        <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+            <div
+                className={`mx-auto flex h-16 max-w-page items-center justify-between rounded-2xl border px-4 transition-all duration-300 sm:px-5 ${
+                    scrolled || open
+                        ? 'border-line bg-canvas/70 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)] backdrop-blur-xl'
+                        : 'border-transparent bg-transparent'
+                }`}
+            >
+                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
+                    <Monogram text={profile.monogram} />
+                    <span className="hidden text-[0.95rem] font-bold text-white sm:inline">{profile.name}</span>
                 </a>
 
-                <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+                <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 lg:flex">
                     {navLinks.map((l) => (
                         <a
                             key={l.href}
                             href={l.href}
                             aria-current={active === l.href ? 'true' : undefined}
-                            className={`font-display text-[0.95rem] font-medium underline-offset-[6px] transition-colors ${
-                                active === l.href
-                                    ? 'text-ink underline decoration-marker decoration-[3px]'
-                                    : 'text-muted hover:text-ink'
+                            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                                active === l.href ? 'bg-white/10 text-white' : 'text-muted hover:text-white'
                             }`}
                         >
                             {l.label}
@@ -66,29 +68,42 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                <button
-                    type="button"
-                    className="-mr-2 rounded-md p-2 text-ink md:hidden"
-                    onClick={() => setOpen((v) => !v)}
-                    aria-expanded={open}
-                    aria-controls="mobile-menu"
-                    aria-label={open ? 'Close menu' : 'Open menu'}
-                >
-                    {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                </button>
+                <div className="flex items-center gap-2">
+                    <a href="#contact" className="btn-primary hidden px-5 py-2.5 sm:inline-flex">
+                        Hire Me
+                    </a>
+                    <button
+                        type="button"
+                        className="rounded-lg p-2 text-white lg:hidden"
+                        onClick={() => setOpen((v) => !v)}
+                        aria-expanded={open}
+                        aria-controls="mobile-menu"
+                        aria-label={open ? 'Close menu' : 'Open menu'}
+                    >
+                        {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                    </button>
+                </div>
             </div>
 
             {open && (
-                <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] bg-paper md:hidden">
-                    <ul className="page pt-4">
-                        {navLinks.map((l) => (
-                            <li key={l.href} className="border-b border-rule">
-                                <a href={l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-3xl font-bold text-ink">
-                                    {l.label}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
+                <nav
+                    id="mobile-menu"
+                    aria-label="Mobile"
+                    className="mx-auto mt-2 max-w-page rounded-2xl border border-line bg-canvas/95 p-3 backdrop-blur-xl lg:hidden"
+                >
+                    {navLinks.map((l) => (
+                        <a
+                            key={l.href}
+                            href={l.href}
+                            onClick={() => setOpen(false)}
+                            className={`block rounded-xl px-4 py-3 text-lg font-bold ${active === l.href ? 'bg-white/[0.06] text-white' : 'text-slate-300'}`}
+                        >
+                            {l.label}
+                        </a>
+                    ))}
+                    <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full sm:hidden">
+                        Hire Me
+                    </a>
                 </nav>
             )}
         </header>
