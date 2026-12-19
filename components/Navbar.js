@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Github, Linkedin, Menu, X } from 'lucide-react';
 import { navLinks, profile } from '../lib/content';
 import { Monogram } from './ui';
 
@@ -68,8 +68,14 @@ export default function Navbar() {
                     ))}
                 </nav>
 
-                <div className="flex items-center gap-2">
-                    <a href="#contact" className="btn-primary hidden px-5 py-2.5 sm:inline-flex">
+                <div className="flex items-center gap-1 sm:gap-2">
+                    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-white sm:flex">
+                        <Linkedin className="h-5 w-5" />
+                    </a>
+                    <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-white sm:flex">
+                        <Github className="h-5 w-5" />
+                    </a>
+                    <a href="#contact" className="btn-primary ml-1 hidden px-5 py-2.5 sm:inline-flex">
                         Hire Me
                     </a>
                     <button
@@ -101,6 +107,14 @@ export default function Navbar() {
                             {l.label}
                         </a>
                     ))}
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-outline w-full">
+                            <Linkedin className="h-4 w-4" /> LinkedIn
+                        </a>
+                        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-outline w-full">
+                            <Github className="h-4 w-4" /> GitHub
+                        </a>
+                    </div>
                     <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full sm:hidden">
                         Hire Me
                     </a>

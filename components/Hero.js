@@ -1,4 +1,4 @@
-import { ArrowRight, Code2, Download, GraduationCap, Rocket, Sparkles, Star, Users } from 'lucide-react';
+import { ArrowRight, Code2, Download, Github, GraduationCap, Linkedin, Rocket, Sparkles, Star, Users } from 'lucide-react';
 import { hero, profile } from '../lib/content';
 import { Counter, Reveal, isSet } from './ui';
 
@@ -100,6 +100,27 @@ export default function Hero() {
                             >
                                 <Download className="h-4 w-4" />
                                 Download Resume
+                            </a>
+                        </Reveal>
+
+                        <Reveal delay={300} className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
+                            <a
+                                href={profile.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand hover:text-white"
+                            >
+                                <Linkedin className="h-4 w-4 text-brand-soft" aria-hidden="true" /> LinkedIn
+                                <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                            <a
+                                href={profile.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand hover:text-white"
+                            >
+                                <Github className="h-4 w-4 text-brand-soft" aria-hidden="true" /> GitHub
+                                <span className="sr-only"> (opens in a new tab)</span>
                             </a>
                         </Reveal>
                     </div>
