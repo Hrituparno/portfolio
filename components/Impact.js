@@ -23,7 +23,7 @@ export default function Impact() {
                                     </span>
                                     <div>
                                         <p className="font-mono text-4xl font-bold leading-none text-white sm:text-5xl">
-                                            <Counter value={item.value} prefix={item.prefix} suffix={item.suffix} />
+                                            <Counter value={item.value} decimals={item.decimals} prefix={item.prefix} suffix={item.suffix} />
                                         </p>
                                         <h3 className="mt-3 text-base font-bold">{item.title}</h3>
                                         <p className="mt-1 text-sm text-muted">{item.text}</p>

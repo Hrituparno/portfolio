@@ -11,10 +11,10 @@ function CodeVisual() {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
             </div>
-            <p><span className="text-indigo-300">@GetMapping</span><span className="text-slate-400">(</span><span className="text-emerald-300">"/api/v1/papers"</span><span className="text-slate-400">)</span></p>
-            <p><span className="text-sky-300">public</span> <span className="text-white">Page&lt;Paper&gt;</span> <span className="text-amber-200">list</span><span className="text-slate-400">(...)</span> {'{'}</p>
-            <p className="pl-4"><span className="text-sky-300">return</span> service.<span className="text-amber-200">search</span>(q);</p>
-            <p>{'}'}<span className="caret ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-brand" aria-hidden="true" /></p>
+            <p><span className="text-indigo-300">@app.get</span><span className="text-slate-400">(</span><span className="text-emerald-300">"/recommend/{'{'}user_id{'}'}"</span><span className="text-slate-400">)</span></p>
+            <p><span className="text-sky-300">async def</span> <span className="text-amber-200">recommend</span><span className="text-slate-400">(</span>user_id: <span className="text-white">int</span><span className="text-slate-400">):</span></p>
+            <p className="pl-4"><span className="text-sky-300">return await</span> ranker.<span className="text-amber-200">top_k</span>(user_id, k=<span className="text-amber-200">20</span>)</p>
+            <p><span className="caret ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-brand" aria-hidden="true" /></p>
         </div>
     );
 }
@@ -121,11 +121,11 @@ export default function StackBento() {
                                 </div>
                                 <div className="mx-auto h-5 w-px bg-brand/40" />
                                 <div className="flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-3 text-white">
-                                    <Lock className="h-3.5 w-3.5 text-amber-300" /> API Gateway + Auth
+                                    <Lock className="h-3.5 w-3.5 text-amber-300" /> REST API + rate limiting
                                 </div>
                                 <div className="mx-auto h-5 w-px bg-brand/40" />
                                 <div className="grid grid-cols-3 gap-2">
-                                    {['Users', 'Search', 'AI'].map((s) => (
+                                    {['Search', 'LLM', 'Recs'].map((s) => (
                                         <div key={s} className="rounded-xl border border-line bg-surface px-2 py-3 text-center text-slate-200">
                                             <Server className="mx-auto mb-1 h-3.5 w-3.5 text-brand-soft" />
                                             {s}
@@ -134,7 +134,7 @@ export default function StackBento() {
                                 </div>
                                 <div className="mx-auto h-5 w-px bg-brand/40" />
                                 <div className="mx-auto flex w-2/3 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-3 text-slate-200">
-                                    <Boxes className="h-3.5 w-3.5 text-indigo-300" /> PostgreSQL
+                                    <Boxes className="h-3.5 w-3.5 text-indigo-300" /> PostgreSQL + Redis
                                 </div>
                             </div>
                         </div>

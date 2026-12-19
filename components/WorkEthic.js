@@ -22,8 +22,11 @@ function ExperienceCard() {
                     <span className="text-indigo-300">name</span>: <span className="text-emerald-300">"{profile.name}"</span>,
                 </p>
                 <p className="pl-5">
-                    <span className="text-indigo-300">focus</span>: [<span className="text-emerald-300">"backend"</span>, <span className="text-emerald-300">"microservices"</span>,{" "}
-                    <span className="text-emerald-300">"applied AI"</span>],
+                    <span className="text-indigo-300">based</span>: <span className="text-emerald-300">"{profile.location}"</span>,
+                </p>
+                <p className="pl-5">
+                    <span className="text-indigo-300">focus</span>: [<span className="text-emerald-300">"AI engineering"</span>, <span className="text-emerald-300">"ML"</span>,{" "}
+                    <span className="text-emerald-300">"Python backends"</span>],
                 </p>
                 <p className="pl-5"><span className="text-indigo-300">experience</span>: [</p>
                 {/* Visible, readable list for screen readers too */}

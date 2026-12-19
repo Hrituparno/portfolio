@@ -5,7 +5,7 @@ import { profile } from '../lib/content';
 
 const title = `${profile.name} | ${profile.role}`;
 const description =
-    'Backend and applied AI engineer building scalable APIs, microservices and intelligent web applications, shipped end to end.';
+    'AI engineer and Python backend developer building LLM applications, NLP pipelines, recommender systems and REST APIs, shipped end to end with tests and CI/CD.';
 
 export default function Layout({ children }) {
     return (

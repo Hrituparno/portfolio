@@ -30,7 +30,7 @@ function Portrait() {
                 </span>
                 <span className="text-left leading-tight">
                     <span className="block text-[0.7rem] text-muted">Focus</span>
-                    <span className="block text-xs font-bold text-white">Backend + Applied AI</span>
+                    <span className="block text-xs font-bold text-white">AI + Python Backend</span>
                 </span>
             </div>
             <div className="absolute -right-3 bottom-10 flex items-center gap-2 rounded-2xl border border-white/10 bg-canvas/75 px-3 py-2 shadow-xl backdrop-blur-md sm:-right-8">
