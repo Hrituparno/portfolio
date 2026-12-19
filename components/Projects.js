@@ -32,6 +32,10 @@ function ProjectCard({ p, delay, wide }) {
                 ))}
             </ul>
 
+            {demo && p.demoNote && (
+                <p className="mt-5 text-xs text-slate-500">{p.demoNote}</p>
+            )}
+
             <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-6">
                 {demo ? (
                     <a href={demo} target="_blank" rel="noopener noreferrer" className="btn-primary px-5 py-2.5">
