@@ -12,9 +12,9 @@ Dark, single-page developer portfolio for a backend and applied AI engineer.
 
 Everything you'd change is in **`lib/content.js`**: copy, links, stats and projects.
 
-- Search for `[YOUR_` to find every placeholder (résumé URL, internship, 4th project).
+- Keep it in sync with the résumé at `public/Hrituparno_Chakraborty_Resume.pdf`: same projects, numbers and titles.
 - A link left as a placeholder or empty is hidden automatically. A project without a demo shows "Demo coming soon".
-- Résumé: put `resume.pdf` in `/public` and set `profile.resumeUrl = '/resume.pdf'`.
+- Résumé: replace `public/Hrituparno_Chakraborty_Resume.pdf` with a new file of the same name to update the download.
 - Numbers (`hero.stats`, `impact.items`) count up on scroll. Set `decimals` for values like 99.9.
 
 ## Components
