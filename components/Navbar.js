@@ -76,7 +76,7 @@ export default function Navbar() {
                         <Github className="h-5 w-5" />
                     </a>
                     <a href="#contact" className="btn-primary ml-1 hidden px-5 py-2.5 sm:inline-flex">
-                        Hire Me
+                        Contact me
                     </a>
                     <button
                         type="button"
@@ -116,7 +116,7 @@ export default function Navbar() {
                         </a>
                     </div>
                     <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full sm:hidden">
-                        Hire Me
+                        Contact me
                     </a>
                 </nav>
             )}

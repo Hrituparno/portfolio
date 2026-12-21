@@ -65,7 +65,7 @@ export default function Footer() {
             <div className="border-t border-line">
                 <div className="page flex flex-col gap-2 py-6 text-xs text-slate-500 sm:flex-row sm:justify-between">
                     <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-                    <p>Built with Next.js &amp; Tailwind CSS</p>
+                    <p>No cookies, no tracking. Built with Next.js &amp; Tailwind CSS.</p>
                 </div>
             </div>
         </footer>
