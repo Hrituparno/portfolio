@@ -4,9 +4,17 @@
 //  - interface text missing in a translation
 //  - a number in an English sentence that's missing from its translation (e.g. 410 vs 280)
 // Run: npm run check:content (also runs before every build)
-import * as enModule from '../lib/content.js';
-import es from '../lib/content.es.js';
-import ja from '../lib/content.ja.js';
+import { readFileSync } from 'node:fs';
+
+// The content files use `export` syntax in .js files. Node 22+ loads them directly,
+// but Node 18/20 (used by some hosts, e.g. Netlify) refuse. Loading each file's
+// source as an ES module from a data: URL works on every Node version from 18 up.
+const load = (file) =>
+    import('data:text/javascript;base64,' + Buffer.from(readFileSync(new URL(file, import.meta.url), 'utf8')).toString('base64'));
+
+const enModule = await load('../lib/content.js');
+const { default: es } = await load('../lib/content.es.js');
+const { default: ja } = await load('../lib/content.ja.js');
 
 const en = { ...enModule };
 const translations = { es, ja };
