@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
-import { navLinks, profile } from '../lib/content';
+import { useContent } from '../lib/i18n';
 import { Monogram } from './ui';
 
 export default function Footer() {
+    const { navLinks, profile, ui } = useContent();
     const [copied, setCopied] = useState(false);
 
     const copyEmail = async () => {
@@ -25,12 +26,12 @@ export default function Footer() {
                         <span className="font-bold text-white">{profile.name}</span>
                     </a>
                     <p className="mt-4 max-w-xs text-sm text-muted">
-                        {profile.role}. Building reliable backends and intelligent web apps.
+                        {profile.role}. {ui.footerTagline}
                     </p>
                 </div>
 
-                <nav aria-label="Footer">
-                    <h2 className="text-sm font-bold tracking-normal">Navigate</h2>
+                <nav aria-label={ui.navigate}>
+                    <h2 className="text-sm font-bold tracking-normal">{ui.navigate}</h2>
                     <ul className="mt-4 grid grid-cols-2 gap-2 text-sm md:grid-cols-1">
                         {navLinks.map((l) => (
                             <li key={l.href}>
@@ -41,16 +42,16 @@ export default function Footer() {
                 </nav>
 
                 <div>
-                    <h2 className="text-sm font-bold tracking-normal">Get in touch</h2>
+                    <h2 className="text-sm font-bold tracking-normal">{ui.getInTouch}</h2>
                     <div className="mt-4 flex items-center gap-2">
                         <a href={`mailto:${profile.email}`} className="inline-flex min-w-0 items-center gap-2 text-sm text-slate-200 hover:text-white">
                             <Mail className="h-4 w-4 flex-shrink-0 text-brand-soft" aria-hidden="true" />
                             <span className="truncate">{profile.email}</span>
                         </a>
-                        <button type="button" onClick={copyEmail} className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-white" aria-label="Copy email address">
+                        <button type="button" onClick={copyEmail} className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-white" aria-label={ui.copyEmail}>
                             {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
                         </button>
-                        <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
+                        <span className="sr-only" aria-live="polite">{copied ? ui.emailCopied : ''}</span>
                     </div>
                     <div className="mt-5 flex gap-2">
                         <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-brand hover:text-white">
@@ -64,8 +65,8 @@ export default function Footer() {
             </div>
             <div className="border-t border-line">
                 <div className="page flex flex-col gap-2 py-6 text-xs text-slate-400 sm:flex-row sm:justify-between">
-                    <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-                    <p>No cookies, no tracking. Built with Next.js &amp; Tailwind CSS.</p>
+                    <p>© {new Date().getFullYear()} {profile.name}. {ui.rights}</p>
+                    <p>{ui.privacy}</p>
                 </div>
             </div>
         </footer>

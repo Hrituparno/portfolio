@@ -1,12 +1,14 @@
-import { Briefcase, CheckCircle2, GraduationCap, MessageSquare } from 'lucide-react';
-import { experience, profile, workEthic } from '../lib/content';
+import { useState } from 'react';
+import { Briefcase, Check, CheckCircle2, Copy, GraduationCap, MessageSquare } from 'lucide-react';
+import { useContent } from '../lib/i18n';
 import { Reveal, SectionHeading } from './ui';
 
 // CV-style timeline: role, organisation, place and dates, readable at a glance
 function Timeline() {
+    const { experience, ui } = useContent();
     return (
         <div className="card p-6 sm:p-8">
-            <h3 className="text-lg">Experience &amp; education</h3>
+            <h3 className="text-lg">{ui.timelineTitle}</h3>
             <ol className="mt-6 space-y-7 border-l border-line pl-6">
                 {experience.map((e) => {
                     const Icon = e.kind === 'work' ? Briefcase : GraduationCap;
@@ -39,7 +41,32 @@ function Timeline() {
     );
 }
 
+// For visitors without an email app (e.g. Gmail in a browser): the address, one tap to copy
+function CopyEmail({ email, label, done }) {
+    const [copied, setCopied] = useState(false);
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {}
+    };
+    return (
+        <button
+            type="button"
+            onClick={copy}
+            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-slate-200 transition-colors hover:border-brand hover:text-white"
+        >
+            {copied ? <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> : <Copy className="h-4 w-4 text-brand-soft" aria-hidden="true" />}
+            <span>{email}</span>
+            <span className="sr-only">{copied ? done : label}</span>
+            <span className="sr-only" aria-live="polite">{copied ? done : ''}</span>
+        </button>
+    );
+}
+
 export default function WorkEthic() {
+    const { profile, workEthic, ui } = useContent();
     return (
         <section id="experience" className="section">
             <div className="page grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
@@ -48,7 +75,7 @@ export default function WorkEthic() {
                 </Reveal>
 
                 <div className="order-1 lg:order-2 lg:pt-4">
-                    <SectionHeading kicker="How I work" title={workEthic.title} lede={workEthic.lede} />
+                    <SectionHeading kicker={ui.kickers.howIWork} title={workEthic.title} lede={workEthic.lede} />
                     <ul className="-mt-4 space-y-5">
                         {workEthic.pillars.map((p, i) => (
                             <Reveal as="li" key={p.title} delay={i * 90} className="flex gap-4">
@@ -61,11 +88,12 @@ export default function WorkEthic() {
                         ))}
                     </ul>
                     <Reveal delay={300} className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-                        <a href={`mailto:${profile.email}?subject=${encodeURIComponent('Hello Hrituparno')}`} className="btn-primary">
+                        <a href={`mailto:${profile.email}?subject=${encodeURIComponent(ui.mailSubject)}`} className="btn-primary">
                             <MessageSquare className="h-4 w-4" aria-hidden="true" />
                             {workEthic.cta}
                         </a>
-                        <p className="text-sm text-muted">Based in {profile.location}, {profile.timezone}</p>
+                        <CopyEmail email={profile.email} label={ui.copyEmail} done={ui.emailCopied} />
+                        <p className="w-full text-sm text-muted">{ui.basedIn} {profile.location}, {profile.timezone}</p>
                     </Reveal>
                 </div>
             </div>

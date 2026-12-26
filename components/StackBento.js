@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Lock, Server, Boxes } from 'lucide-react';
-import { stack } from '../lib/content';
+import { useContent } from '../lib/i18n';
 import { Reveal, SectionHeading } from './ui';
 
 // Small illustrations at the top of each bento card
@@ -68,21 +68,22 @@ function BrowserVisual() {
 const visuals = { code: CodeVisual, pipeline: PipelineVisual, browser: BrowserVisual };
 
 export default function StackBento() {
+    const { stack, ui } = useContent();
     const { highlight } = stack;
     return (
         <section id="expertise" className="section">
             <div className="page">
-                <SectionHeading kicker="Engineering stack" title={stack.title} lede={stack.lede} center />
+                <SectionHeading kicker={ui.kickers.stack} title={stack.title} lede={stack.lede} center />
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                     {stack.cards.map((c, i) => {
                         const Visual = visuals[c.visual];
                         return (
                             <Reveal key={c.title} delay={i * 90} className="card card-lift card-glow flex flex-col p-5 sm:p-6">
-                                {Visual && <Visual />}
+                                {Visual && <div className="print:hidden"><Visual /></div>}
                                 <h3 className="mt-6 text-xl">{c.title}</h3>
                                 <p className="mt-2 text-sm text-muted">{c.text}</p>
-                                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools">
+                                <ul className="mt-5 flex flex-wrap gap-2" aria-label={ui.tools}>
                                     {c.tags.map((t) => (
                                         <li key={t} className="pill">{t}</li>
                                     ))}
@@ -113,7 +114,7 @@ export default function StackBento() {
                         </div>
 
                         {/* Architecture diagram */}
-                        <div className="relative flex items-center justify-center border-t border-line bg-canvas/60 p-7 sm:p-10 lg:border-l lg:border-t-0" aria-hidden="true">
+                        <div className="relative flex items-center justify-center border-t border-line bg-canvas/60 print:hidden p-7 sm:p-10 lg:border-l lg:border-t-0" aria-hidden="true">
                             <div className="grid-bg absolute inset-0 opacity-60" />
                             <div className="relative w-full max-w-sm space-y-3 font-mono text-xs">
                                 <div className="mx-auto w-2/3 rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-center text-brand-soft">

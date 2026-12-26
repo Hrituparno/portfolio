@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 
 const prefersReducedMotion = () =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,6 +9,10 @@ function useInViewOnce(ref, onEnter, margin = '0px 0px -12% 0px') {
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
+        if (!('IntersectionObserver' in window)) {
+            onEnter();
+            return;
+        }
         const io = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -39,14 +44,23 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 // The real value is rendered on the server, so it is correct without JavaScript.
 export function Counter({ value, decimals = 0, prefix = '', suffix = '', duration = 1600, className = '' }) {
     const ref = useRef(null);
+    const { locale = 'en' } = useRouter();
     const [display, setDisplay] = useState(value);
+    const fmt = (n) => new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
 
+    const settled = useRef(false);
+
+    // Numbers already on screen when the page opens keep their final value (no 0-flash);
+    // numbers further down count up when scrolled into view.
     useEffect(() => {
-        if (!prefersReducedMotion()) setDisplay(0);
+        const r = ref.current?.getBoundingClientRect();
+        const onScreen = r && r.top < window.innerHeight && r.bottom > 0;
+        if (onScreen || prefersReducedMotion()) settled.current = true;
+        else setDisplay(0);
     }, []);
 
     useInViewOnce(ref, () => {
-        if (prefersReducedMotion()) return setDisplay(value);
+        if (settled.current) return setDisplay(value);
         const start = performance.now();
         const tick = (now) => {
             const t = Math.min((now - start) / duration, 1);
@@ -59,10 +73,10 @@ export function Counter({ value, decimals = 0, prefix = '', suffix = '', duratio
 
     return (
         <span ref={ref} className={`tabular-nums ${className}`}>
-            <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
+            <span className="sr-only">{`${prefix}${fmt(value)}${suffix}`}</span>
             <span aria-hidden="true">
                 {prefix}
-                {display.toFixed(decimals)}
+                {fmt(display)}
                 {suffix}
             </span>
         </span>
