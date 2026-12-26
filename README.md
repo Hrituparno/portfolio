@@ -2,7 +2,7 @@
 
 Dark, single-page developer portfolio for a backend and applied AI engineer.
 
-**Stack:** Next.js 14 (pages router), Tailwind CSS, lucide-react icons, self-hosted fonts via Fontsource (Plus Jakarta Sans, JetBrains Mono). No animation library: scroll fade-ins and count-up numbers use IntersectionObserver and respect "reduce motion".
+**Stack:** Next.js 15 (pages router), Tailwind CSS, lucide-react icons, self-hosted fonts via Fontsource (Plus Jakarta Sans, JetBrains Mono). No animation library: scroll fade-ins and count-up numbers use IntersectionObserver and respect "reduce motion".
 
 ## Page flow
 
@@ -38,3 +38,12 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build
 ```
+
+## Project screenshots
+
+Save a 1280×800 screenshot to `public/projects/` (WebP or JPG, under ~150 KB) and add `image: '/projects/your-file.webp'` to that project in `lib/content.js`.
+
+## Link previews and search
+
+- `public/og-image.jpg` is the 1200×630 card shown when the link is shared on LinkedIn, Slack or WhatsApp.
+- `profile.siteUrl` in `lib/content.js`, `public/robots.txt` and `public/sitemap.xml` hold the live address. Update all three if you add a custom domain.

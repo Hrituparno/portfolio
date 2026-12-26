@@ -48,7 +48,7 @@ export default function Navbar() {
                         : 'border-transparent bg-transparent'
                 }`}
             >
-                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
+                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
                     <Monogram text={profile.monogram} />
                     <span className="hidden text-[0.95rem] font-bold text-white sm:inline">{profile.name}</span>
                 </a>

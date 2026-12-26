@@ -128,22 +128,22 @@ export default function Hero() {
                 {/* Key facts + proof numbers */}
                 <Reveal delay={320} className="card mx-auto mt-16 p-5 sm:p-6">
                     <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_2fr] lg:gap-8">
-                        <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+                        <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2" aria-label="Key facts">
                             {hero.facts.map((f, i) => {
                                 const Icon = factIcons[i % factIcons.length];
                                 return (
-                                    <div key={f.label} className="flex items-start gap-3">
+                                    <li key={f.label} className="flex items-start gap-3">
                                         <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand-soft">
                                             <Icon className="h-4 w-4" aria-hidden="true" />
                                         </span>
-                                        <div>
-                                            <dt className="text-xs text-muted">{f.label}</dt>
-                                            <dd className="text-sm font-semibold leading-snug text-white">{f.value}</dd>
-                                        </div>
-                                    </div>
+                                        <p>
+                                            <span className="block text-xs text-muted">{f.label}</span>
+                                            <span className="block text-sm font-semibold leading-snug text-white">{f.value}</span>
+                                        </p>
+                                    </li>
                                 );
                             })}
-                        </dl>
+                        </ul>
 
                         <dl className="grid grid-cols-3 divide-x divide-line border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                             {hero.stats.map((s) => (

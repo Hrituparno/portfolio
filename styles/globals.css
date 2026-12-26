@@ -48,7 +48,8 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200;
   }
   .btn-primary {
-    @apply btn bg-brand text-white hover:bg-[#2563EB];
+    /* #2563EB keeps white text above the 4.5:1 contrast minimum */
+    @apply btn bg-[#2563EB] text-white hover:bg-[#1D4ED8];
     box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.7);
   }
   .btn-outline { @apply btn border border-white/15 text-white hover:border-brand hover:bg-brand/10; }
