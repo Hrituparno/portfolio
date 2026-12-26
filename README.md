@@ -1,5 +1,7 @@
 # Hrituparno Chakraborty — Portfolio
 
+[![Quality checks](https://github.com/Hrituparno/portfolio/actions/workflows/quality.yml/badge.svg)](https://github.com/Hrituparno/portfolio/actions/workflows/quality.yml)
+
 Dark, single-page developer portfolio for a backend and applied AI engineer.
 
 **Stack:** Next.js 15 (pages router), Tailwind CSS, lucide-react icons, self-hosted fonts via Fontsource (Plus Jakarta Sans, JetBrains Mono). No animation library: scroll fade-ins and count-up numbers use IntersectionObserver and respect "reduce motion".
@@ -64,3 +66,14 @@ When someone opens the portfolio, each project's live demo gets one background r
 ## Printing
 
 Printing or saving as PDF gives a clean black-on-white version with every section visible and link addresses printed (print styles at the end of `styles/globals.css`).
+
+## Quality checks
+
+Every pull request and every push to `main` runs [`.github/workflows/quality.yml`](.github/workflows/quality.yml):
+
+1. `npm run check:content`: translations match the English content (projects, lists, numbers)
+2. `npm audit`: no high-severity vulnerabilities in dependencies
+3. `npm run build`
+4. `npm test`: Playwright tests in English, Spanish and Japanese, on desktop and phone: right language and headline, six unique translated project cards, every in-page link lands, zero WCAG 2.2 AA violations (axe), no sideways scrolling, printing shows every section, Spanish browsers go straight to `/es`, the CV downloads
+
+Run them locally with `npm run build && npm test` (first time: `npx playwright install chromium`).
