@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
-import { useContent } from '../lib/i18n';
+import { useContent, useSectionHref } from '../lib/i18n';
 import { Monogram } from './ui';
 
 export default function Footer() {
     const { navLinks, profile, ui } = useContent();
+    const sectionHref = useSectionHref();
     const [copied, setCopied] = useState(false);
 
     const copyEmail = async () => {
@@ -21,7 +22,7 @@ export default function Footer() {
         <footer id="contact" className="border-t border-line bg-[#080B13]">
             <div className="page grid grid-cols-1 gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
                 <div>
-                    <a href="#top" className="inline-flex items-center gap-2.5">
+                    <a href={sectionHref('#top')} className="inline-flex items-center gap-2.5">
                         <Monogram text={profile.monogram} />
                         <span className="font-bold text-white">{profile.name}</span>
                     </a>
@@ -35,7 +36,7 @@ export default function Footer() {
                     <ul className="mt-4 grid grid-cols-2 gap-2 text-sm md:grid-cols-1">
                         {navLinks.map((l) => (
                             <li key={l.href}>
-                                <a href={l.href} className="text-muted hover:text-white">{l.label}</a>
+                                <a href={sectionHref(l.href)} className="text-muted hover:text-white">{l.label}</a>
                             </li>
                         ))}
                     </ul>
