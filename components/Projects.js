@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import { useContent } from '../lib/i18n';
 import { Reveal, SectionHeading, isSet } from './ui';
 import { useDemoStatus } from '../lib/useDemoStatus';
@@ -12,7 +13,8 @@ const dotStyle = {
 const textStyle = { checking: 'text-emerald-300', ready: 'text-emerald-300', waking: 'text-amber-300', down: 'text-slate-400' };
 
 function ProjectCard({ p, delay, wide, status }) {
-    const { ui } = useContent();
+    const { ui, caseStudyIds = [] } = useContent();
+    const hasCaseStudy = caseStudyIds.includes(p.id);
     const demo = isSet(p.demoUrl) ? p.demoUrl : null;
     const code = isSet(p.codeUrl) ? p.codeUrl : null;
     const placeholder = /^\[/.test(p.name);
@@ -75,6 +77,12 @@ function ProjectCard({ p, delay, wide, status }) {
                     </a>
                 ) : (
                     !placeholder && <span className="text-sm text-slate-400">{ui.privateRepo}</span>
+                )}
+                {hasCaseStudy && (
+                    <Link href={`/projects/${p.id}`} className="ml-auto inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold text-brand-soft hover:text-white">
+                        {ui.caseStudy.read} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <span className="sr-only">: {p.name}</span>
+                    </Link>
                 )}
             </div>
         </Reveal>

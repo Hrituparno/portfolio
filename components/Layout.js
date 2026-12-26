@@ -3,7 +3,8 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { languages, useContent, useLocale } from '../lib/i18n';
 
-const pageUrl = (siteUrl, code) => (code === 'en' ? `${siteUrl}/` : `${siteUrl}/${code}`);
+const pageUrl = (siteUrl, code, path = '') =>
+    code === 'en' ? `${siteUrl}${path || '/'}` : `${siteUrl}/${code}${path}`;
 
 // Structured data so search engines understand who this page is about
 const buildPerson = ({ profile, url, image }) => ({
@@ -19,12 +20,12 @@ const buildPerson = ({ profile, url, image }) => ({
     knowsAbout: ['Machine Learning', 'Large Language Models', 'Recommender Systems', 'Python', 'FastAPI', 'Django', 'REST APIs'],
 });
 
-export default function Layout({ children }) {
+export default function Layout({ children, title: pageTitle, description: pageDescription, path = '' }) {
     const { profile, ui } = useContent();
     const locale = useLocale();
-    const title = `${profile.name} | ${profile.role}`;
-    const description = ui.metaDescription;
-    const url = pageUrl(profile.siteUrl, locale);
+    const title = pageTitle ? `${pageTitle} | ${profile.name}` : `${profile.name} | ${profile.role}`;
+    const description = pageDescription || ui.metaDescription;
+    const url = pageUrl(profile.siteUrl, locale, path);
     const image = `${profile.siteUrl}${profile.ogImage}`;
     const person = buildPerson({ profile, url, image });
     const ogLocale = (languages.find((l) => l.code === locale) || languages[0]).ogLocale;
@@ -40,11 +41,11 @@ export default function Layout({ children }) {
                 <link rel="canonical" href={url} />
                 {/* Tell search engines about the other language versions */}
                 {languages.map((l) => (
-                    <link key={`hreflang-${l.code}`} rel="alternate" hrefLang={l.code} href={pageUrl(profile.siteUrl, l.code)} />
+                    <link key={`hreflang-${l.code}`} rel="alternate" hrefLang={l.code} href={pageUrl(profile.siteUrl, l.code, path)} />
                 ))}
-                <link rel="alternate" hrefLang="x-default" href={pageUrl(profile.siteUrl, 'en')} />
+                <link rel="alternate" hrefLang="x-default" href={pageUrl(profile.siteUrl, 'en', path)} />
 
-                <meta property="og:type" content="profile" />
+                <meta property="og:type" content={path ? 'article' : 'profile'} />
                 <meta property="og:url" content={url} />
                 <meta property="og:title" content={title} />
                 <meta property="og:description" content={description} />

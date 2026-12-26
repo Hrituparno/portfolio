@@ -89,3 +89,53 @@ test('the CV downloads', async ({ request }) => {
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('pdf');
 });
+
+// Case studies: one page per live project, in every language
+const caseStudies = ['movie-recommendation', 'scholarpulse', 'haq', 'newsflash-x'];
+const caseLangs = [
+    { prefix: '', lang: 'en', heading: 'How it works' },
+    { prefix: '/es', lang: 'es', heading: 'Cómo funciona' },
+    { prefix: '/ja', lang: 'ja', heading: '仕組み' },
+];
+
+for (const { prefix, lang, heading } of caseLangs) {
+    test.describe(`${lang} case studies`, () => {
+        for (const id of caseStudies) {
+            test(`${id}: renders, accessible, no sideways scroll`, async ({ page }) => {
+                const errors = [];
+                page.on('pageerror', (e) => errors.push(e.message));
+                await page.goto(`${prefix}/projects/${id}`);
+                await expect(page.locator('html')).toHaveAttribute('lang', lang);
+                await expect(page.locator('h1')).toHaveCount(1);
+                await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+                await expect(page.locator('#how ~ div ol > li')).toHaveCount(5);
+                const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+                expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join('; ')}`)).toEqual([]);
+                const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+                expect(overflow).toBeLessThanOrEqual(0);
+                expect(errors).toEqual([]);
+            });
+        }
+    });
+}
+
+test('project cards link to their case study, and back again', async ({ page }) => {
+    await page.goto('/es');
+    await page.locator('#project-haq a[href$="/projects/haq"]').click();
+    await expect(page).toHaveURL(/\/es\/projects\/haq$/);
+    await expect(page.locator('h1')).toHaveText('Haq');
+    // Section links on a case study go back to the home page in the same language
+    await page.getByRole('link', { name: /Todos los proyectos/ }).first().click();
+    await expect(page).toHaveURL(/\/es#projects$/);
+});
+
+test('switching language keeps you on the same case study', async ({ page }) => {
+    await page.goto('/projects/scholarpulse');
+    const switcher = page.locator('header button[aria-controls="language-list"]');
+    if (await switcher.isVisible()) {
+        await switcher.click();
+        await page.locator('#language-list a[hreflang="ja"]').click();
+        await expect(page).toHaveURL(/\/ja\/projects\/scholarpulse$/);
+        await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    }
+});

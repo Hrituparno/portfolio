@@ -16,6 +16,10 @@ const enModule = await load('../lib/content.js');
 const { default: es } = await load('../lib/content.es.js');
 const { default: ja } = await load('../lib/content.ja.js');
 
+const { caseStudies } = await load('../lib/case-studies.js');
+const { default: csEs } = await load('../lib/case-studies.es.js');
+const { default: csJa } = await load('../lib/case-studies.ja.js');
+
 const en = { ...enModule };
 const translations = { es, ja };
 const errors = [];
@@ -74,6 +78,21 @@ for (const [lang, t] of Object.entries(translations)) {
         const tp = (t.projects?.items || []).find((x) => x.id === p.id);
         if (!tp || !tp.summary) errors.push(`${lang}: project "${p.id}" has no translated summary`);
         if (p.demoNote && !tp?.demoNote) errors.push(`${lang}: project "${p.id}" has no translated demo note`);
+    }
+}
+
+// Case studies: every one must belong to a real project and be fully translated
+const projectIds = new Set(en.projects.items.map((p) => p.id));
+for (const id of Object.keys(caseStudies)) if (!projectIds.has(id)) errors.push(`case study "${id}" has no matching project`);
+for (const [lang, t] of Object.entries({ es: csEs, ja: csJa })) {
+    for (const id of Object.keys(t)) if (!caseStudies[id]) errors.push(`${lang}: case study "${id}" isn't in case-studies.js`);
+    for (const id of Object.keys(caseStudies)) {
+        if (!t[id]) {
+            errors.push(`${lang}: case study "${id}" isn't translated`);
+            continue;
+        }
+        requireAll(caseStudies[id], t[id], `caseStudies.${id}`, lang);
+        compare(caseStudies[id], t[id], `caseStudies.${id}`, lang);
     }
 }
 

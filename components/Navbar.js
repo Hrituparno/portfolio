@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 import { Github, Linkedin, Menu, X } from 'lucide-react';
-import { useContent } from '../lib/i18n';
+import { useContent, useSectionHref } from '../lib/i18n';
 import LanguageSwitcher from './LanguageSwitcher';
 import { Monogram } from './ui';
 
@@ -10,6 +11,9 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState('#top');
     const openedByKeyboard = useRef(false);
+    const sectionHref = useSectionHref();
+    // Only the home page has sections to highlight
+    const onHome = useRouter().pathname === '/';
 
     useEffect(() => {
         const onScroll = () => {
@@ -53,7 +57,7 @@ export default function Navbar() {
                         : 'border-transparent bg-transparent'
                 }`}
             >
-                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label={`${profile.name}, ${ui.backToTop}`}>
+                <a href={sectionHref('#top')} onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label={`${profile.name}, ${ui.backToTop}`}>
                     <Monogram text={profile.monogram} />
                     <span className="hidden text-[0.95rem] font-bold text-white sm:inline">{profile.name}</span>
                 </a>
@@ -62,10 +66,10 @@ export default function Navbar() {
                     {navLinks.map((l) => (
                         <a
                             key={l.href}
-                            href={l.href}
-                            aria-current={active === l.href ? 'true' : undefined}
+                            href={sectionHref(l.href)}
+                            aria-current={onHome && active === l.href ? 'true' : undefined}
                             className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-                                active === l.href ? 'bg-white/10 text-white' : 'text-muted hover:text-white'
+                                onHome && active === l.href ? 'bg-white/10 text-white' : 'text-muted hover:text-white'
                             }`}
                         >
                             {l.label}
@@ -109,9 +113,9 @@ export default function Navbar() {
                     {navLinks.map((l) => (
                         <a
                             key={l.href}
-                            href={l.href}
+                            href={sectionHref(l.href)}
                             onClick={() => setOpen(false)}
-                            className={`block rounded-xl px-4 py-3 text-lg font-bold ${active === l.href ? 'bg-white/[0.06] text-white' : 'text-slate-300'}`}
+                            className={`block rounded-xl px-4 py-3 text-lg font-bold ${onHome && active === l.href ? 'bg-white/[0.06] text-white' : 'text-slate-300'}`}
                         >
                             {l.label}
                         </a>

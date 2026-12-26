@@ -27,4 +27,112 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/es/projects/movie-recommendation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/ja/projects/movie-recommendation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/movie-recommendation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/movie-recommendation"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/es/projects/scholarpulse</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/ja/projects/scholarpulse</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/scholarpulse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/scholarpulse"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/projects/haq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/haq"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/es/projects/haq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/haq"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/ja/projects/haq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/haq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/haq"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/es/projects/newsflash-x</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-nu-eosin-50.vercel.app/ja/projects/newsflash-x</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://portfolio-nu-eosin-50.vercel.app/es/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://portfolio-nu-eosin-50.vercel.app/ja/projects/newsflash-x"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://portfolio-nu-eosin-50.vercel.app/projects/newsflash-x"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
