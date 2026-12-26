@@ -30,3 +30,6 @@ export default function NotFound() {
         </>
     );
 }
+
+// Only this page's language is sent to the browser
+export { contentProps as getStaticProps } from '../lib/content-server';

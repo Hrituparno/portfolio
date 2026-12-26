@@ -51,7 +51,16 @@ Save a 1280×800 screenshot to `public/projects/` (WebP or JPG, under ~150 KB) a
 ## Languages (English, Spanish, Japanese)
 
 - English is at `/`, Spanish at `/es`, Japanese at `/ja`. The globe menu in the navbar switches between them.
-- First-time visitors whose browser is set to Spanish or Japanese are moved to that version automatically. A visitor's choice is remembered in the browser (localStorage, not a cookie).
-- English text lives in `lib/content.js`. `lib/content.es.js` and `lib/content.ja.js` hold only the translated text; links, numbers and tech names are taken from the English file. **Keep lists in the same order** in all three files.
-- When you change English text, update the same line in both translation files.
-- To add a language: add it to `languages` in `lib/i18n.js` and to `i18n.locales` in `next.config.js`, then create `lib/content.<code>.js`.
+- First-time visitors whose browser is set to Spanish or Japanese go straight to that version: a tiny script in `pages/_document.js` decides before anything is drawn, so they never see English first. A visitor's choice is remembered in the browser (localStorage, not a cookie).
+- English text lives in `lib/content.js`. `lib/content.es.js` and `lib/content.ja.js` hold only translated text; links, numbers and tech names come from the English file. Projects are matched by `id`; other lists by position.
+- Each page gets only its own language's text at build time (`lib/content-server.js`), so visitors don't download all three.
+- `npm run check:content` (also runs before every build) fails if a translation points at a project that doesn't exist, a project has no translation, a list's length differs, interface text is missing, or a number in an English sentence is missing from its translation.
+- To add a language: add it to `languages` in `lib/i18n.js`, to `i18n.locales` in `next.config.js` and to the list in the boot script in `pages/_document.js`, then create `lib/content.<code>.js` and add it to `lib/content-server.js` and `scripts/check-content.mjs`.
+
+## Live demo status
+
+When someone opens the portfolio, each project's live demo gets one background request (`lib/useDemoStatus.js`). This wakes servers that sleep when idle, so a recruiter rarely waits after clicking, and each card shows Online, Waking up… or Not responding. Skipped for visitors in data-saver mode.
+
+## Printing
+
+Printing or saving as PDF gives a clean black-on-white version with every section visible and link addresses printed (print styles at the end of `styles/globals.css`).

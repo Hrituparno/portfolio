@@ -1,4 +1,5 @@
-import { Briefcase, CheckCircle2, GraduationCap, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { Briefcase, Check, CheckCircle2, Copy, GraduationCap, MessageSquare } from 'lucide-react';
 import { useContent } from '../lib/i18n';
 import { Reveal, SectionHeading } from './ui';
 
@@ -40,6 +41,30 @@ function Timeline() {
     );
 }
 
+// For visitors without an email app (e.g. Gmail in a browser): the address, one tap to copy
+function CopyEmail({ email, label, done }) {
+    const [copied, setCopied] = useState(false);
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {}
+    };
+    return (
+        <button
+            type="button"
+            onClick={copy}
+            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-slate-200 transition-colors hover:border-brand hover:text-white"
+        >
+            {copied ? <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> : <Copy className="h-4 w-4 text-brand-soft" aria-hidden="true" />}
+            <span>{email}</span>
+            <span className="sr-only">{copied ? done : label}</span>
+            <span className="sr-only" aria-live="polite">{copied ? done : ''}</span>
+        </button>
+    );
+}
+
 export default function WorkEthic() {
     const { profile, workEthic, ui } = useContent();
     return (
@@ -67,7 +92,8 @@ export default function WorkEthic() {
                             <MessageSquare className="h-4 w-4" aria-hidden="true" />
                             {workEthic.cta}
                         </a>
-                        <p className="text-sm text-muted">{ui.basedIn} {profile.location}, {profile.timezone}</p>
+                        <CopyEmail email={profile.email} label={ui.copyEmail} done={ui.emailCopied} />
+                        <p className="w-full text-sm text-muted">{ui.basedIn} {profile.location}, {profile.timezone}</p>
                     </Reveal>
                 </div>
             </div>

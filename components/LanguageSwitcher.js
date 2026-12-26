@@ -21,7 +21,11 @@ export default function LanguageSwitcher({ variant = 'menu', className = '', onP
     useEffect(() => {
         if (!open) return;
         const close = (e) => !ref.current?.contains(e.target) && setOpen(false);
-        const esc = (e) => e.key === 'Escape' && setOpen(false);
+        const esc = (e) => {
+            if (e.key !== 'Escape') return;
+            setOpen(false);
+            ref.current?.querySelector('button')?.focus();
+        };
         document.addEventListener('mousedown', close);
         document.addEventListener('keydown', esc);
         return () => {
@@ -70,8 +74,8 @@ export default function LanguageSwitcher({ variant = 'menu', className = '', onP
             <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                aria-haspopup="true"
                 aria-expanded={open}
+                aria-controls="language-list"
                 aria-label={`${ui.language}: ${current.label}`}
                 className="flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted transition-colors hover:bg-white/5 hover:text-white"
             >
@@ -80,7 +84,7 @@ export default function LanguageSwitcher({ variant = 'menu', className = '', onP
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             {open && (
-                <ul className="absolute right-0 top-12 z-50 w-44 overflow-hidden rounded-xl border border-line bg-canvas/95 p-1 shadow-2xl backdrop-blur-xl">
+                <ul id="language-list" className="absolute right-0 top-12 z-50 w-44 overflow-hidden rounded-xl border border-line bg-canvas/95 p-1 shadow-2xl backdrop-blur-xl">
                     {languages.map((l) => (
                         <li key={l.code}>
                             <Link

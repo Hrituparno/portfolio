@@ -80,7 +80,7 @@ export default function StackBento() {
                         const Visual = visuals[c.visual];
                         return (
                             <Reveal key={c.title} delay={i * 90} className="card card-lift card-glow flex flex-col p-5 sm:p-6">
-                                {Visual && <Visual />}
+                                {Visual && <div className="print:hidden"><Visual /></div>}
                                 <h3 className="mt-6 text-xl">{c.title}</h3>
                                 <p className="mt-2 text-sm text-muted">{c.text}</p>
                                 <ul className="mt-5 flex flex-wrap gap-2" aria-label={ui.tools}>
@@ -114,7 +114,7 @@ export default function StackBento() {
                         </div>
 
                         {/* Architecture diagram */}
-                        <div className="relative flex items-center justify-center border-t border-line bg-canvas/60 p-7 sm:p-10 lg:border-l lg:border-t-0" aria-hidden="true">
+                        <div className="relative flex items-center justify-center border-t border-line bg-canvas/60 print:hidden p-7 sm:p-10 lg:border-l lg:border-t-0" aria-hidden="true">
                             <div className="grid-bg absolute inset-0 opacity-60" />
                             <div className="relative w-full max-w-sm space-y-3 font-mono text-xs">
                                 <div className="mx-auto w-2/3 rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-center text-brand-soft">

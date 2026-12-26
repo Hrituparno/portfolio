@@ -1,8 +1,17 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useContent } from '../lib/i18n';
 import { Reveal, SectionHeading, isSet } from './ui';
+import { useDemoStatus } from '../lib/useDemoStatus';
 
-function ProjectCard({ p, delay, wide }) {
+const dotStyle = {
+    checking: 'bg-emerald-400',
+    ready: 'bg-emerald-400',
+    waking: 'bg-amber-400 animate-pulse motion-reduce:animate-none',
+    down: 'bg-slate-500',
+};
+const textStyle = { checking: 'text-emerald-300', ready: 'text-emerald-300', waking: 'text-amber-300', down: 'text-slate-400' };
+
+function ProjectCard({ p, delay, wide, status }) {
     const { ui } = useContent();
     const demo = isSet(p.demoUrl) ? p.demoUrl : null;
     const code = isSet(p.codeUrl) ? p.codeUrl : null;
@@ -32,8 +41,9 @@ function ProjectCard({ p, delay, wide }) {
             <div className="flex items-center justify-between gap-4">
                 <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-bold text-brand-soft">{p.category}</span>
                 {demo && (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> {ui.live}
+                    <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${textStyle[status || 'checking']}`}>
+                        <span className={`h-1.5 w-1.5 rounded-full ${dotStyle[status || 'checking']}`} aria-hidden="true" />
+                        {ui.status[status || 'checking']}
                     </span>
                 )}
             </div>
@@ -73,6 +83,8 @@ function ProjectCard({ p, delay, wide }) {
 
 export default function Projects() {
     const { profile, projects, ui } = useContent();
+    const demos = projects.items.map((p) => p.demoUrl).filter(isSet);
+    const status = useDemoStatus(demos);
     return (
         <section id="projects" className="section">
             <div className="page">
@@ -90,6 +102,7 @@ export default function Projects() {
                         <ProjectCard
                             key={p.id}
                             p={p}
+                            status={status[p.demoUrl]}
                             delay={(i % 2) * 100}
                             wide={projects.items.length % 2 === 1 && i === projects.items.length - 1}
                         />

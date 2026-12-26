@@ -9,6 +9,10 @@ function useInViewOnce(ref, onEnter, margin = '0px 0px -12% 0px') {
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
+        if (!('IntersectionObserver' in window)) {
+            onEnter();
+            return;
+        }
         const io = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -44,12 +48,19 @@ export function Counter({ value, decimals = 0, prefix = '', suffix = '', duratio
     const [display, setDisplay] = useState(value);
     const fmt = (n) => new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
 
+    const settled = useRef(false);
+
+    // Numbers already on screen when the page opens keep their final value (no 0-flash);
+    // numbers further down count up when scrolled into view.
     useEffect(() => {
-        if (!prefersReducedMotion()) setDisplay(0);
+        const r = ref.current?.getBoundingClientRect();
+        const onScreen = r && r.top < window.innerHeight && r.bottom > 0;
+        if (onScreen || prefersReducedMotion()) settled.current = true;
+        else setDisplay(0);
     }, []);
 
     useInViewOnce(ref, () => {
-        if (prefersReducedMotion()) return setDisplay(value);
+        if (settled.current) return setDisplay(value);
         const start = performance.now();
         const tick = (now) => {
             const t = Math.min((now - start) / duration, 1);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Github, Linkedin, Menu, X } from 'lucide-react';
 import { useContent } from '../lib/i18n';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -9,6 +9,7 @@ export default function Navbar() {
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState('#top');
+    const openedByKeyboard = useRef(false);
 
     useEffect(() => {
         const onScroll = () => {
@@ -35,6 +36,8 @@ export default function Navbar() {
         const onKey = (e) => e.key === 'Escape' && setOpen(false);
         window.addEventListener('keydown', onKey);
         document.body.style.overflow = open ? 'hidden' : '';
+        // Opened with the keyboard: move focus into the menu
+        if (open && openedByKeyboard.current) document.querySelector('#mobile-menu a')?.focus();
         return () => {
             window.removeEventListener('keydown', onKey);
             document.body.style.overflow = '';
@@ -42,7 +45,7 @@ export default function Navbar() {
     }, [open]);
 
     return (
-        <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+        <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 print:hidden">
             <div
                 className={`mx-auto flex h-16 max-w-page items-center justify-between rounded-2xl border px-4 transition-all duration-300 sm:px-5 ${
                     scrolled || open
@@ -55,7 +58,7 @@ export default function Navbar() {
                     <span className="hidden text-[0.95rem] font-bold text-white sm:inline">{profile.name}</span>
                 </a>
 
-                <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 lg:flex">
+                <nav aria-label={ui.navPrimary} className="hidden items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 lg:flex">
                     {navLinks.map((l) => (
                         <a
                             key={l.href}
@@ -84,7 +87,10 @@ export default function Navbar() {
                     <button
                         type="button"
                         className="rounded-lg p-2 text-white lg:hidden"
-                        onClick={() => setOpen((v) => !v)}
+                        onClick={(e) => {
+                            openedByKeyboard.current = e.detail === 0;
+                            setOpen((v) => !v);
+                        }}
                         aria-expanded={open}
                         aria-controls="mobile-menu"
                         aria-label={open ? ui.closeMenu : ui.openMenu}
@@ -97,8 +103,8 @@ export default function Navbar() {
             {open && (
                 <nav
                     id="mobile-menu"
-                    aria-label="Mobile"
-                    className="mx-auto mt-2 max-w-page rounded-2xl border border-line bg-canvas/95 p-3 backdrop-blur-xl lg:hidden"
+                    aria-label={ui.navMobile}
+                    className="mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-page overflow-y-auto overscroll-contain rounded-2xl border border-line bg-canvas/95 p-3 backdrop-blur-xl lg:hidden"
                 >
                     {navLinks.map((l) => (
                         <a

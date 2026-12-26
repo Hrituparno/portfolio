@@ -78,6 +78,17 @@
   .card-lift:hover { transform: none; }
 }
 
+/* Hero entrance: pure CSS, starts at first paint. Never fully transparent, so the
+   browser counts the headline and portrait as painted straight away. */
+@keyframes hero-in {
+  from { opacity: 0.35; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in { animation: hero-in 0.7s cubic-bezier(0.21, 0.6, 0.35, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-in { animation: none; }
+}
+
 /* Background decoration */
 .hero-glow {
   background:
@@ -111,3 +122,42 @@
 }
 :lang(ja) h1 { word-break: auto-phrase; }
 :lang(ja) { line-break: strict; }
+
+/* ── Print / Save as PDF ─────────────────────────────────────────────
+   Everything visible (no waiting for scroll animations), black on white,
+   no navigation or decorative visuals, and link addresses printed. */
+@media print {
+  @page { margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal, .js .reveal { opacity: 1 !important; transform: none !important; }
+  .text-muted, .text-slate-300, .text-slate-400, .lede { color: #444 !important; }
+  .grad-text { -webkit-text-fill-color: #111; }
+  .card, .pill, .kicker, .btn-outline { border-color: #ccc !important; }
+  .card, article, li { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .section { padding-top: 18px !important; padding-bottom: 18px !important; }
+  #top { padding-top: 0 !important; padding-bottom: 12px !important; }
+  h1 { font-size: 26pt !important; line-height: 1.15 !important; }
+  .h2 { font-size: 18pt !important; }
+  /* Show where project and profile links go */
+  article a[href^="http"]::after,
+  footer a[href^="http"]::after,
+  footer a[href^="mailto"]::after {
+    content: " " attr(href);
+    font-size: 8pt;
+    font-weight: 400;
+    word-break: break-all;
+  }
+  footer a[href^="mailto"]::after { content: " " attr(href); }
+  .btn-primary, .btn-outline { padding: 0 !important; border: 0 !important; justify-content: flex-start; }
+  img { filter: none !important; }
+}
