@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-nu-eosin-50.vercel.app/sitemap.xml

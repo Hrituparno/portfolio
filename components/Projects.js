@@ -12,8 +12,22 @@ function ProjectCard({ p, delay, wide }) {
             as="article"
             id={`project-${p.id}`}
             delay={delay}
-            className={`card card-lift card-glow flex flex-col p-6 sm:p-8 ${placeholder ? 'border-dashed' : ''} ${wide ? 'md:col-span-2' : ''}`}
+            className={`card card-lift card-glow group flex flex-col overflow-hidden p-6 sm:p-8 ${placeholder ? 'border-dashed' : ''} ${wide ? 'md:col-span-2' : ''}`}
         >
+            {p.image && (
+                <div className="-mx-6 -mt-6 mb-6 overflow-hidden rounded-t-2xl border-b border-line bg-canvas sm:-mx-8 sm:-mt-8">
+                    <img
+                        src={p.image}
+                        alt={`Screenshot of ${p.name}`}
+                        width="1280"
+                        height="800"
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                </div>
+            )}
+
             <div className="flex items-center justify-between gap-4">
                 <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-bold text-brand-soft">{p.category}</span>
                 {demo && (
@@ -33,7 +47,7 @@ function ProjectCard({ p, delay, wide }) {
             </ul>
 
             {demo && p.demoNote && (
-                <p className="mt-5 text-xs text-slate-500">{p.demoNote}</p>
+                <p className="mt-5 text-xs text-slate-400">{p.demoNote}</p>
             )}
 
             <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-6">
@@ -42,16 +56,14 @@ function ProjectCard({ p, delay, wide }) {
                         Live Demo <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         <span className="sr-only"> of {p.name} (opens in a new tab)</span>
                     </a>
-                ) : (
-                    <span className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-slate-500">Demo coming soon</span>
-                )}
+                ) : null}
                 {code ? (
                     <a href={code} target="_blank" rel="noopener noreferrer" className="btn-outline px-5 py-2.5">
                         <Github className="h-4 w-4" aria-hidden="true" /> GitHub Repo <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         <span className="sr-only"> for {p.name} (opens in a new tab)</span>
                     </a>
                 ) : (
-                    !placeholder && <span className="text-sm text-slate-500">Private repository</span>
+                    !placeholder && <span className="text-sm text-slate-400">Private repository</span>
                 )}
             </div>
         </Reveal>

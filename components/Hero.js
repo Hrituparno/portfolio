@@ -1,9 +1,8 @@
-import { ArrowRight, Code2, Download, Github, GraduationCap, Linkedin, Rocket, Sparkles, Star, Users } from 'lucide-react';
+import { ArrowRight, Briefcase, CalendarCheck, Download, Github, Linkedin, MapPin, Plane, Sparkles } from 'lucide-react';
 import { hero, profile } from '../lib/content';
 import { Counter, Reveal, isSet } from './ui';
 
-const avatarIcons = [Code2, Users, GraduationCap, Rocket];
-const avatarTints = ['from-sky-400 to-blue-600', 'from-indigo-400 to-indigo-600', 'from-cyan-400 to-sky-600', 'from-violet-400 to-indigo-600'];
+const factIcons = [Briefcase, MapPin, Plane, CalendarCheck];
 
 // Portrait: background-removed photo on a blue gradient panel, with two floating glass badges
 function Portrait() {
@@ -96,10 +95,10 @@ export default function Hero() {
                                 href={resume || '#contact'}
                                 {...(resume ? { download: true } : {})}
                                 className="btn-outline w-full sm:w-auto"
-                                title={resume ? undefined : 'Add your résumé URL in lib/content.js'}
+                                title={resume ? undefined : 'Add your CV URL in lib/content.js'}
                             >
                                 <Download className="h-4 w-4" />
-                                Download Resume
+                                Download CV
                             </a>
                         </Reveal>
 
@@ -126,33 +125,27 @@ export default function Hero() {
                     </div>
                 </div>
 
-                {/* Trust & metric strip */}
+                {/* Key facts + proof numbers */}
                 <Reveal delay={320} className="card mx-auto mt-16 p-5 sm:p-6">
-                    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.1fr_2fr]">
-                        <div className="flex items-center gap-4">
-                            <div className="flex -space-x-2.5">
-                                {avatarIcons.map((Icon, i) => (
-                                    <span
-                                        key={i}
-                                        className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${avatarTints[i]} ring-2 ring-surface`}
-                                        aria-hidden="true"
-                                    >
-                                        <Icon className="h-4 w-4 text-white" />
-                                    </span>
-                                ))}
-                            </div>
-                            <div>
-                                <p className="text-sm font-semibold leading-snug text-white">{hero.trust.label}</p>
-                                {hero.trust.rating && (
-                                    <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 px-2 py-0.5 text-xs font-bold text-amber-300">
-                                        <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden="true" />
-                                        {hero.trust.rating} rating
-                                    </p>
-                                )}
-                            </div>
-                        </div>
+                    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_2fr] lg:gap-8">
+                        <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2" aria-label="Key facts">
+                            {hero.facts.map((f, i) => {
+                                const Icon = factIcons[i % factIcons.length];
+                                return (
+                                    <li key={f.label} className="flex items-start gap-3">
+                                        <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand-soft">
+                                            <Icon className="h-4 w-4" aria-hidden="true" />
+                                        </span>
+                                        <p>
+                                            <span className="block text-xs text-muted">{f.label}</span>
+                                            <span className="block text-sm font-semibold leading-snug text-white">{f.value}</span>
+                                        </p>
+                                    </li>
+                                );
+                            })}
+                        </ul>
 
-                        <dl className="grid grid-cols-3 divide-x divide-line">
+                        <dl className="grid grid-cols-3 divide-x divide-line border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                             {hero.stats.map((s) => (
                                 <Stat key={s.label} s={s} />
                             ))}

@@ -58,7 +58,8 @@ export function Counter({ value, decimals = 0, prefix = '', suffix = '', duratio
     });
 
     return (
-        <span ref={ref} className={`tabular-nums ${className}`} aria-label={`${prefix}${value}${suffix}`}>
+        <span ref={ref} className={`tabular-nums ${className}`}>
+            <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
             <span aria-hidden="true">
                 {prefix}
                 {display.toFixed(decimals)}

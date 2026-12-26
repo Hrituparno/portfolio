@@ -48,7 +48,7 @@ export default function Navbar() {
                         : 'border-transparent bg-transparent'
                 }`}
             >
-                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
+                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
                     <Monogram text={profile.monogram} />
                     <span className="hidden text-[0.95rem] font-bold text-white sm:inline">{profile.name}</span>
                 </a>
@@ -76,7 +76,7 @@ export default function Navbar() {
                         <Github className="h-5 w-5" />
                     </a>
                     <a href="#contact" className="btn-primary ml-1 hidden px-5 py-2.5 sm:inline-flex">
-                        Hire Me
+                        Contact me
                     </a>
                     <button
                         type="button"
@@ -116,7 +116,7 @@ export default function Navbar() {
                         </a>
                     </div>
                     <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full sm:hidden">
-                        Hire Me
+                        Contact me
                     </a>
                 </nav>
             )}
