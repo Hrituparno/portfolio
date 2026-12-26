@@ -1,16 +1,12 @@
 import Head from 'next/head';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import { profile } from '../lib/content';
+import { languages, useContent, useLocale } from '../lib/i18n';
 
-const title = `${profile.name} | ${profile.role}`;
-const description =
-    'AI engineer and Python backend developer building LLM applications, NLP pipelines, recommender systems and REST APIs, shipped end to end with tests and CI/CD.';
-const url = `${profile.siteUrl}/`;
-const image = `${profile.siteUrl}${profile.ogImage}`;
+const pageUrl = (siteUrl, code) => (code === 'en' ? `${siteUrl}/` : `${siteUrl}/${code}`);
 
 // Structured data so search engines understand who this page is about
-const person = {
+const buildPerson = ({ profile, url, image }) => ({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
@@ -21,9 +17,18 @@ const person = {
     address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressCountry: 'IN' },
     sameAs: [profile.github, profile.linkedin],
     knowsAbout: ['Machine Learning', 'Large Language Models', 'Recommender Systems', 'Python', 'FastAPI', 'Django', 'REST APIs'],
-};
+});
 
 export default function Layout({ children }) {
+    const { profile, ui } = useContent();
+    const locale = useLocale();
+    const title = `${profile.name} | ${profile.role}`;
+    const description = ui.metaDescription;
+    const url = pageUrl(profile.siteUrl, locale);
+    const image = `${profile.siteUrl}${profile.ogImage}`;
+    const person = buildPerson({ profile, url, image });
+    const ogLocale = (languages.find((l) => l.code === locale) || languages[0]).ogLocale;
+
     return (
         <>
             <Head>
@@ -33,6 +38,11 @@ export default function Layout({ children }) {
                 <meta name="author" content={profile.name} />
                 <meta name="theme-color" content="#0B0F19" />
                 <link rel="canonical" href={url} />
+                {/* Tell search engines about the other language versions */}
+                {languages.map((l) => (
+                    <link key={`hreflang-${l.code}`} rel="alternate" hrefLang={l.code} href={pageUrl(profile.siteUrl, l.code)} />
+                ))}
+                <link rel="alternate" hrefLang="x-default" href={pageUrl(profile.siteUrl, 'en')} />
 
                 <meta property="og:type" content="profile" />
                 <meta property="og:url" content={url} />
@@ -43,6 +53,12 @@ export default function Layout({ children }) {
                 <meta property="og:image:height" content="630" />
                 <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
                 <meta property="og:site_name" content={profile.name} />
+                <meta property="og:locale" content={ogLocale} />
+                {languages
+                    .filter((l) => l.code !== locale)
+                    .map((l) => (
+                        <meta key={`og-locale-${l.code}`} property="og:locale:alternate" content={l.ogLocale} />
+                    ))}
                 <meta property="profile:first_name" content="Hrituparno" />
                 <meta property="profile:last_name" content="Chakraborty" />
 
@@ -57,7 +73,7 @@ export default function Layout({ children }) {
                 href="#main"
                 className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
             >
-                Skip to content
+                {ui.skipToContent}
             </a>
             <Navbar />
             <main id="main">{children}</main>

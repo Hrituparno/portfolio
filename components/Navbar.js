@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Github, Linkedin, Menu, X } from 'lucide-react';
-import { navLinks, profile } from '../lib/content';
+import { useContent } from '../lib/i18n';
+import LanguageSwitcher from './LanguageSwitcher';
 import { Monogram } from './ui';
 
 export default function Navbar() {
+    const { navLinks, profile, ui } = useContent();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState('#top');
@@ -48,7 +50,7 @@ export default function Navbar() {
                         : 'border-transparent bg-transparent'
                 }`}
             >
-                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
+                <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5" aria-label={`${profile.name}, ${ui.backToTop}`}>
                     <Monogram text={profile.monogram} />
                     <span className="hidden text-[0.95rem] font-bold text-white sm:inline">{profile.name}</span>
                 </a>
@@ -69,6 +71,7 @@ export default function Navbar() {
                 </nav>
 
                 <div className="flex items-center gap-1 sm:gap-2">
+                    <LanguageSwitcher className="hidden sm:block" />
                     <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-white sm:flex">
                         <Linkedin className="h-5 w-5" />
                     </a>
@@ -76,7 +79,7 @@ export default function Navbar() {
                         <Github className="h-5 w-5" />
                     </a>
                     <a href="#contact" className="btn-primary ml-1 hidden px-5 py-2.5 sm:inline-flex">
-                        Contact me
+                        {ui.contactMe}
                     </a>
                     <button
                         type="button"
@@ -84,7 +87,7 @@ export default function Navbar() {
                         onClick={() => setOpen((v) => !v)}
                         aria-expanded={open}
                         aria-controls="mobile-menu"
-                        aria-label={open ? 'Close menu' : 'Open menu'}
+                        aria-label={open ? ui.closeMenu : ui.openMenu}
                     >
                         {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                     </button>
@@ -107,6 +110,7 @@ export default function Navbar() {
                             {l.label}
                         </a>
                     ))}
+                    <LanguageSwitcher variant="list" className="mt-2 sm:hidden" onPick={() => setOpen(false)} />
                     <div className="mt-2 grid grid-cols-2 gap-2">
                         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-outline w-full">
                             <Linkedin className="h-4 w-4" /> LinkedIn
@@ -116,7 +120,7 @@ export default function Navbar() {
                         </a>
                     </div>
                     <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full sm:hidden">
-                        Contact me
+                        {ui.contactMe}
                     </a>
                 </nav>
             )}

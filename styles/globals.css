@@ -101,3 +101,13 @@
 @media (prefers-reduced-motion: reduce) {
   .travel, .caret { animation: none; }
 }
+
+/* Japanese: no negative letter-spacing, roomier lines, and line breaks that follow Japanese rules */
+:lang(ja) body { line-height: 1.85; }
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) h4 {
+  letter-spacing: 0;
+  line-height: 1.35;
+  font-feature-settings: "palt";
+}
+:lang(ja) h1 { word-break: auto-phrase; }
+:lang(ja) { line-break: strict; }

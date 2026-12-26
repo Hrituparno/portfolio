@@ -12,7 +12,8 @@ module.exports = {
                 brand: { DEFAULT: '#3B82F6', indigo: '#6366F1', soft: '#93C5FD' },
             },
             fontFamily: {
-                sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
+                // Japanese falls back to the system's Japanese fonts (no extra download)
+                sans: ['"Plus Jakarta Sans Variable"', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Noto Sans JP"', '"Yu Gothic"', 'Meiryo', 'system-ui', 'sans-serif'],
                 mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
             },
             maxWidth: { page: '76rem' },

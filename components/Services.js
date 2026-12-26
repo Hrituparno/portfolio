@@ -1,5 +1,5 @@
 import { ArrowUpRight, Layers, LayoutTemplate, Server, ShieldCheck, Sparkles } from 'lucide-react';
-import { services } from '../lib/content';
+import { useContent } from '../lib/i18n';
 import { Reveal, SectionHeading } from './ui';
 
 const icons = { server: Server, sparkles: Sparkles, layout: LayoutTemplate, layers: Layers, shield: ShieldCheck };
@@ -8,10 +8,11 @@ const icons = { server: Server, sparkles: Sparkles, layout: LayoutTemplate, laye
 const spans = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
 
 export default function Services() {
+    const { services, ui } = useContent();
     return (
         <section aria-labelledby="services-title" className="section pt-4 sm:pt-8">
             <div className="page">
-                <SectionHeading kicker="Expertise" title={<span id="services-title">{services.title}</span>} />
+                <SectionHeading kicker={ui.kickers.services} title={<span id="services-title">{services.title}</span>} />
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
                     {services.items.map((s, i) => {
@@ -28,7 +29,7 @@ export default function Services() {
                                 <h3 className="mt-6 text-xl">{s.title}</h3>
                                 <p className="mt-2 flex-1 text-sm text-muted">{s.text}</p>
                                 <a href={s.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-soft hover:text-white">
-                                    View Details
+                                    {ui.viewDetails}
                                     <span className="sr-only">: {s.title}</span>
                                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                                 </a>

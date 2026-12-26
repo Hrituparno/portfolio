@@ -47,3 +47,11 @@ Save a 1280×800 screenshot to `public/projects/` (WebP or JPG, under ~150 KB) a
 
 - `public/og-image.jpg` is the 1200×630 card shown when the link is shared on LinkedIn, Slack or WhatsApp.
 - `profile.siteUrl` in `lib/content.js`, `public/robots.txt` and `public/sitemap.xml` hold the live address. Update all three if you add a custom domain.
+
+## Languages (English, Spanish, Japanese)
+
+- English is at `/`, Spanish at `/es`, Japanese at `/ja`. The globe menu in the navbar switches between them.
+- First-time visitors whose browser is set to Spanish or Japanese are moved to that version automatically. A visitor's choice is remembered in the browser (localStorage, not a cookie).
+- English text lives in `lib/content.js`. `lib/content.es.js` and `lib/content.ja.js` hold only the translated text; links, numbers and tech names are taken from the English file. **Keep lists in the same order** in all three files.
+- When you change English text, update the same line in both translation files.
+- To add a language: add it to `languages` in `lib/i18n.js` and to `i18n.locales` in `next.config.js`, then create `lib/content.<code>.js`.

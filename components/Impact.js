@@ -1,10 +1,11 @@
 import { FolderGit2, Gauge, Trophy } from 'lucide-react';
-import { impact } from '../lib/content';
+import { useContent } from '../lib/i18n';
 import { Counter, Reveal } from './ui';
 
 const icons = [FolderGit2, Gauge, Trophy];
 
 export default function Impact() {
+    const { impact } = useContent();
     return (
         <section aria-labelledby="impact-title" className="py-8 sm:py-12">
             <div className="page">

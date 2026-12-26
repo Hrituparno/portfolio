@@ -2,6 +2,13 @@
 const nextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
+    // English, Spanish and Japanese. English stays at /, the others at /es and /ja.
+    // Language detection happens in the browser (pages/_app.js), so the site sets no cookies.
+    i18n: {
+        locales: ['en', 'es', 'ja'],
+        defaultLocale: 'en',
+        localeDetection: false,
+    },
     // Basic security headers on every page
     async headers() {
         return [

@@ -1,11 +1,12 @@
 import { ArrowRight, Briefcase, CalendarCheck, Download, Github, Linkedin, MapPin, Plane, Sparkles } from 'lucide-react';
-import { hero, profile } from '../lib/content';
+import { useContent } from '../lib/i18n';
 import { Counter, Reveal, isSet } from './ui';
 
 const factIcons = [Briefcase, MapPin, Plane, CalendarCheck];
 
 // Portrait: background-removed photo on a blue gradient panel, with two floating glass badges
 function Portrait() {
+    const { profile, ui } = useContent();
     return (
         <div className="relative mx-auto w-full max-w-[15rem] sm:max-w-[19rem] lg:max-w-[24rem]">
             <div className="absolute -inset-6 rounded-full bg-brand/25 blur-3xl" aria-hidden="true" />
@@ -13,7 +14,7 @@ function Portrait() {
                 <div className="grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
                 <img
                     src={profile.cutout}
-                    alt={`Portrait of ${profile.name}`}
+                    alt={`${ui.portraitOf} ${profile.name}`}
                     width="413"
                     height="531"
                     className="absolute inset-0 h-full w-full object-cover object-bottom"
@@ -28,8 +29,8 @@ function Portrait() {
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="text-left leading-tight">
-                    <span className="block text-[0.7rem] text-muted">Focus</span>
-                    <span className="block text-xs font-bold text-white">AI + Python Backend</span>
+                    <span className="block text-[0.7rem] text-muted">{ui.focusLabel}</span>
+                    <span className="block text-xs font-bold text-white">{ui.focusValue}</span>
                 </span>
             </div>
             <div className="absolute -right-3 bottom-10 flex items-center gap-2 rounded-2xl border border-white/10 bg-canvas/75 px-3 py-2 shadow-xl backdrop-blur-md sm:-right-8">
@@ -37,7 +38,7 @@ function Portrait() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 </span>
-                <span className="text-xs font-bold text-white">Open to work</span>
+                <span className="text-xs font-bold text-white">{ui.openToWork}</span>
             </div>
         </div>
     );
@@ -55,6 +56,7 @@ function Stat({ s }) {
 }
 
 export default function Hero() {
+    const { hero, profile, ui } = useContent();
     const resume = isSet(profile.resumeUrl) ? profile.resumeUrl : null;
 
     return (
@@ -82,13 +84,13 @@ export default function Hero() {
 
                         <Reveal delay={160}>
                             <p className="mx-auto mt-6 max-w-xl text-base text-muted sm:text-lg lg:mx-0">
-                                Hi, I’m <span className="font-semibold text-white">{profile.name}</span>. {hero.sub}
+                                {ui.greeting} <span className="font-semibold text-white">{profile.name}</span>{ui.greetingSuffix} {hero.sub}
                             </p>
                         </Reveal>
 
                         <Reveal delay={240} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                             <a href="#projects" className="btn-primary group w-full sm:w-auto">
-                                View Projects
+                                {ui.viewProjects}
                                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </a>
                             <a
@@ -98,7 +100,8 @@ export default function Hero() {
                                 title={resume ? undefined : 'Add your CV URL in lib/content.js'}
                             >
                                 <Download className="h-4 w-4" />
-                                Download CV
+                                {ui.downloadCv}
+                                {ui.cvLanguageNote && <span className="font-medium text-muted">({ui.cvLanguageNote})</span>}
                             </a>
                         </Reveal>
 
@@ -110,7 +113,7 @@ export default function Hero() {
                                 className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand hover:text-white"
                             >
                                 <Linkedin className="h-4 w-4 text-brand-soft" aria-hidden="true" /> LinkedIn
-                                <span className="sr-only"> (opens in a new tab)</span>
+                                <span className="sr-only"> {ui.newTab}</span>
                             </a>
                             <a
                                 href={profile.github}
@@ -119,7 +122,7 @@ export default function Hero() {
                                 className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-brand hover:text-white"
                             >
                                 <Github className="h-4 w-4 text-brand-soft" aria-hidden="true" /> GitHub
-                                <span className="sr-only"> (opens in a new tab)</span>
+                                <span className="sr-only"> {ui.newTab}</span>
                             </a>
                         </Reveal>
                     </div>
@@ -128,7 +131,7 @@ export default function Hero() {
                 {/* Key facts + proof numbers */}
                 <Reveal delay={320} className="card mx-auto mt-16 p-5 sm:p-6">
                     <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.35fr_2fr] lg:gap-8">
-                        <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2" aria-label="Key facts">
+                        <ul className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2" aria-label={ui.keyFacts}>
                             {hero.facts.map((f, i) => {
                                 const Icon = factIcons[i % factIcons.length];
                                 return (

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 
 const prefersReducedMotion = () =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,7 +40,9 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
 // The real value is rendered on the server, so it is correct without JavaScript.
 export function Counter({ value, decimals = 0, prefix = '', suffix = '', duration = 1600, className = '' }) {
     const ref = useRef(null);
+    const { locale = 'en' } = useRouter();
     const [display, setDisplay] = useState(value);
+    const fmt = (n) => new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
 
     useEffect(() => {
         if (!prefersReducedMotion()) setDisplay(0);
@@ -59,10 +62,10 @@ export function Counter({ value, decimals = 0, prefix = '', suffix = '', duratio
 
     return (
         <span ref={ref} className={`tabular-nums ${className}`}>
-            <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
+            <span className="sr-only">{`${prefix}${fmt(value)}${suffix}`}</span>
             <span aria-hidden="true">
                 {prefix}
-                {display.toFixed(decimals)}
+                {fmt(display)}
                 {suffix}
             </span>
         </span>
